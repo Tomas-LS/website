@@ -55,24 +55,59 @@
   "processFlow": [
     {
       "type": "step",
-      "title": "Concept & user mapping",
-      "body": "Translate the clinic's need for a clear view, safer edges, quick removal and a tray that stays within the gait trainer's footprint into design constraints."
+      "title": "Freeform sketches on top-view photo of the gait trainer",
+      "body": "Hi :3"
     },
     {
       "type": "step",
-      "title": "Detailed design",
-      "body": "Develop the transparent tray and tool-free attachment around the trainer's footprint, keeping the surface level and the edges soft."
+      "title": "Select a sketch",
+      "body": "Hi  ^_^"
     },
     {
       "type": "step",
-      "title": "Analysis",
-      "body": "Check the design against the practical requirements: a level tray, retained objects, a clear view and installation without tools."
+      "title": "Turn sketches into 3D models",
+      "body": "Okey :/"
     },
     {
       "type": "step",
-      "title": "Fabrication & fit",
-      "body": "Bring together the transparent tray, soft silicone edging and removable mount to create a lightweight adaptation for the gait trainer."
+      "title": "Cardboard prototype + 3D printed parts",
+      "body": "..."
+    },
+    {
+      "type": "step",
+      "title": "Test prototype on gait trainer",
+      "body": "Okey :/"
+    },
+    {
+      "type": "decision",
+      "title": "Is it ready for fabrication?",
+      "body": "Based on prototype performance, decide whether to proceed with fabrication or revise the design.",
+      "branches": [
+        { "label": "Yes, ready", "destination": "7" },
+        { "label": "No, revise", "destination": "4" }
+      ]
+    },
+    {
+      "type": "step",
+      "title": "Cut acrylic on waterjet",
+      "body": "Okey :/"
+    },
+    {
+      "type": "step",
+      "title": "Assemble the tray",
+      "body": "Okey :/"
+    },
+    {
+      "type": "step",
+      "title": "Test final product on the gait trainer",
+      "body": "Okey :/"
+    },
+    {
+      "type": "step",
+      "title": "Deliver the final product to the client",
+      "body": "Okey :/"
     }
+    
   ],
   "outcome": "",
   "gallery": [
