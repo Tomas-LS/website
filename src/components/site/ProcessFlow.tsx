@@ -179,7 +179,7 @@ function StepNode({
         inert={!isOpen}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="border-t px-4 py-4 text-sm leading-relaxed text-muted-foreground sm:px-5">
+          <p className="whitespace-pre-line border-t px-4 py-4 text-sm leading-relaxed text-muted-foreground sm:px-5">
             {node.body}
           </p>
         </div>
@@ -190,9 +190,11 @@ function StepNode({
 
 function DecisionNode({
   node,
+  branches,
   nodeTitles,
 }: {
   node: Extract<ProcessNode, { type: "decision" }>;
+  branches: ProcessConnection[];
   nodeTitles: Map<string, string>;
 }) {
   const accessibleLabel = formatTemplate(processLabels.decisionAccessibleLabel, {
@@ -207,15 +209,15 @@ function DecisionNode({
           <h3 className="mt-1 font-display text-base font-semibold text-foreground sm:text-lg">
             {node.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{node.body}</p>
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{node.body}</p>
         </div>
       </div>
-      {node.branches.length > 0 && (
+      {branches.length > 0 && (
         <ul className="sr-only" aria-label={processLabels.decisionBranchesAccessibleLabel}>
-          {node.branches.map((branch) => (
+          {branches.map((branch) => (
             <li key={`${branch.label}-${branch.destination}`}>
               {formatTemplate(processLabels.branchDestinationTemplate, {
-                label: branch.label,
+                label: branch.label ?? "",
                 destination: nodeTitles.get(branch.destination) ?? branch.destination,
               })}
             </li>
@@ -265,7 +267,20 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
         centerY: rect.top - containerRect.top + rect.height / 2,
       });
     });
-    setPositions(nextPositions);
+    setPositions((previous) => {
+      const unchanged =
+        previous.size === nextPositions.size &&
+        [...nextPositions].every(([id, next]) => {
+          const current = previous.get(id);
+          return (
+            current?.top === next.top &&
+            current.bottom === next.bottom &&
+            current.left === next.left &&
+            current.right === next.right
+          );
+        });
+      return unchanged ? previous : nextPositions;
+    });
   }, [nodes]);
 
   useEffect(() => {
@@ -282,10 +297,13 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
       observer?.disconnect();
       window.removeEventListener("resize", measureNodes);
     };
+  }, [measureNodes]);
+
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") measureNodes();
   }, [measureNodes, openNode]);
 
   const positionsReady = nodes.every((node) => positions.has(node.id!));
-  const height = containerRef.current?.getBoundingClientRect().height ?? 0;
 
   return (
     <section className="grid gap-4 border-t py-10 md:grid-cols-[14rem_1fr] md:gap-10 md:py-14">
@@ -301,10 +319,9 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
           aria-label={formatTemplate(processLabels.sectionAccessibleLabel, { projectTitle })}
         >
           {positionsReady && (
+            // Connector coordinates are already in CSS pixels relative to this viewport.
             <svg
               className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible"
-              viewBox={`0 0 ${containerRef.current?.getBoundingClientRect().width ?? 0} ${height}`}
-              preserveAspectRatio="none"
               aria-hidden="true"
             >
               <defs>
@@ -334,7 +351,14 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
                     destinationPosition={destinationPosition}
                     sourceIndex={nodes.findIndex((node) => node.id === connection.source)}
                     destinationIndex={nodes.findIndex((node) => node.id === connection.destination)}
-                    lane={index}
+                    // Keep lane offsets stable when the left and bottom entries trade places.
+                    lane={
+                      (connection.branchCount ?? 0) >= 2 && connection.branchIndex === 0
+                        ? index + 1
+                        : connection.branchIndex === 1
+                          ? index - 1
+                          : index
+                    }
                     markerId={markerId}
                   />
                 );
@@ -365,7 +389,11 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
                     }}
                   />
                 ) : (
-                  <DecisionNode node={node} nodeTitles={nodeTitles} />
+                  <DecisionNode
+                    node={node}
+                    branches={connections.filter((connection) => connection.source === node.id)}
+                    nodeTitles={nodeTitles}
+                  />
                 )}
               </li>
             ))}

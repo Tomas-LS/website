@@ -72,8 +72,8 @@
       "title": "Does the ramp meet the load and access requirements?",
       "body": "Review proof-load performance and field feedback before preparing the final build.",
       "branches": [
-        { "label": "Yes", "destination": "Fabrication" },
-        { "label": "No — revise", "destination": "Section optimisation" }
+        { "label": "No — revise", "destination": "Section optimisation" },
+        { "label": "Yes", "destination": "Fabrication" }
       ]
     },
     {

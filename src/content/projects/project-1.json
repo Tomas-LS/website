@@ -23,7 +23,7 @@
   "order": 1,
   "slug": "pediatric-gait-trainer-tray",
   "title": "Custom Transparent Tray Design for Pediatric Gait Trainer",
-  "summary": "Designed a lightweight, transparent tray for a pediatric gait trainer, featuring soft silicone edges for safety and object retention. Tool-free attachment allows for quick installation and removal",
+  "summary": "Designed a lightweight, transparent tray for a pediatric gait trainer, featuring soft silicone edges for safety and object retention. Tool-free attachment allows for quick installation and removal.",
   "category": "Gait Trainer Adaptation",
   "year": "2026",
   "role": "Design lead, mechanical design & testing",
@@ -31,7 +31,7 @@
   "context": "University internship — Penn State's Speech, Language, and Hearing Clinic",
   "tools": ["Autodesk Fusion", "Abrasive waterjet cutting", "3D printing"],
   "cover": {
-    "path": "pediatric-gait-trainer-tray/IMG_7038.jpeg",
+    "path": "pediatric-gait-trainer-tray/final product with toys on it.jpeg",
     "alt": "Pediatric gait trainer with transparent tray and silicone bump border"
   },
   "metrics": [
@@ -55,57 +55,62 @@
   "processFlow": [
     {
       "type": "step",
+      "title": "Thorough measurement taking and top-view photo of the gait trainer",
+      "body": "I started by taking a top-view picture of the gait trainer and used it to write down all the measurements and dimensions of the gait trainer. I also took note of the existing handles and other potential spots where the tray could be mounted."
+    },
+    {
+      "type": "step",
       "title": "Freeform sketches on top-view photo of the gait trainer",
-      "body": "Hi :3"
+      "body": "On a separate copy of the top-view picture of the gait trainer, I started drawing different possible shapes for the tray that would conform to the trainer’s footprint while maximizing usable surface area. I considered different materials, and each sketch design would be made with its corresponding material in mind."
     },
     {
       "type": "step",
       "title": "Select a sketch",
-      "body": "Hi  ^_^"
+      "body": "To select a final design, I collaborated with a group of speech-language pathologists (SLPs) and clinicians to evaluate the different sketches from both a clinical and an engineering perspective. We discussed how the shape of the tray would influence the child’s interaction with it, who would be using and installing it, and which design would offer the greatest ease of use. Alongside this clinical input, I evaluated the sketches based on their surface area, footprint, ease of installation, and compatibility with the gait trainer’s existing handles and geometry. I then used a Pugh decision matrix (relative comparison matrix) to narrow down the design candidates. Ultimately, we settled on a rounded, clear acrylic tray with 3D-printed hook-like attachments and Velcro straps at the back."
     },
     {
       "type": "step",
       "title": "Turn sketches into 3D models",
-      "body": "Okey :/"
+      "body": "I imported the selected sketch and the gait trainer dimensions image into Autodesk Fusion and used them as a reference to create a 3D model of the tray. See Fig. 01 in the gallery below. I also modeled the 3D-printed parts that would attach to the handles of the gait trainer. See Fig. 02 in the gallery below."
     },
     {
       "type": "step",
-      "title": "Cardboard prototype + 3D printed parts",
-      "body": "..."
+      "title": "Cardboard prototype + 3D-printed parts",
+      "body": "To minimize waste and save on the cost of re-cutting acrylic, I made a cardboard prototype of the tray and 3D-printed the hook-like parts that grab onto the handles."
     },
     {
       "type": "step",
       "title": "Test prototype on gait trainer",
-      "body": "Okey :/"
+      "body": "I tested the cardboard prototype on the gait trainer to ensure it fit well and was easy to install and remove. I also tested the 3D-printed parts to ensure they securely attached to the handles."
     },
     {
       "type": "decision",
       "title": "Is it ready for fabrication?",
       "body": "Based on prototype performance, decide whether to proceed with fabrication or revise the design.",
       "branches": [
-        { "label": "Yes, ready", "destination": "7" },
-        { "label": "No, revise", "destination": "4" }
+        { "label": "No, revise", "destination": "Cardboard prototype + 3D-printed parts" },
+        { "label": "Yes, ready", "destination": "Cut acrylic on waterjet" }
       ]
     },
     {
       "type": "step",
       "title": "Cut acrylic on waterjet",
-      "body": "Okey :/"
+      "body": "After a few revisions, I finalized the design and set up the acrylic to be cut on the abrasive waterjet machine. You can see the cutting process in the gallery below (Fig. 03)."
     },
     {
       "type": "step",
       "title": "Assemble the tray",
-      "body": "Okey :/"
+      "body": "The assembly process involved several components: the freshly cut acrylic, two 3D-printed parts, Velcro straps, and a raised silicone edge.\n\nI began by sanding the edges of the acrylic and ensuring that the surface was clean and ready for assembly. Using leftover pieces of acrylic, I tested several acrylic adhesives to determine which would create the strongest bond between the acrylic and the 3D-printed parts.\n\nOnce I had identified the best adhesive, I carefully marked the exact positions of the two 3D-printed components. To improve adhesion, I roughened both the contact surfaces of the 3D-printed parts and the corresponding areas on the acrylic. I used masking tape to protect the surrounding acrylic, ensuring that only the intended contact areas were roughened. I then bonded the components together.\n\nNext, I attached the raised silicone edge, which came with a pre-applied adhesive. This required carefully aligning it along the perimeter of the acrylic, ensuring a tight and secure fit without any loose sections.\n\nFinally, I fitted the Velcro straps through the pre-cut holes in the acrylic, completing the assembly."
     },
     {
       "type": "step",
       "title": "Test final product on the gait trainer",
-      "body": "Okey :/"
+      "body": "Once the tray was assembled, the clinician team and I tried it on the gait trainer and found that everything was working as intended. The team and other staff tried to install it themselves and found no difficulty doing so."
     },
     {
       "type": "step",
       "title": "Deliver the final product to the client",
-      "body": "Okey :/"
+      "body": "Once the tray was ready for delivery, we presented it to the family, who were extremely pleased with the final results. In fact, a few days later, they requested a second tray so that they could have one at daycare and another at home. For the home version, they requested a slightly longer tray. Although this meant extending beyond the gait trainer’s footprint, the family felt that the additional surface area would be more beneficial in a home environment. See Fig. 06 in the gallery below for a photo of the finished tray and the longer home version side by side."
     }
     
   ],
@@ -113,33 +118,51 @@
   "gallery": [
     {
       "figure": "01",
-      "path": "project-wheelchair-tray.jpg",
-      "alt": "Finished tray mount installed on wheelchair",
-      "caption": "Final assembly on a test chair",
-      "backText": "A transparent surface keeps objects within reach while preserving the child's view through the tray.",
-      "kind": "photo"
-    },
-    {
-      "figure": "02",
-      "path": "hero-workshop.jpg",
-      "alt": "Machined aluminium clamp brackets on workbench",
-      "caption": "Machined clamp brackets before anodising",
-      "backText": "The tool-free attachment is designed to make the tray quick to install and remove during clinic use.",
-      "kind": "photo"
-    },
-    {
-      "figure": "03",
-      "alt": "CAD assembly placeholder",
-      "caption": "SolidWorks assembly — exploded view",
-      "backText": "The assembly drawing will show how the tray, soft edge and attachment fit together.",
+      "path": "pediatric-gait-trainer-tray/AW tray V3.png",
+      "alt": "Final design revision of the gait-trainer tray",
+      "caption": "Tray design, final revision",
+      "backText": "The tray design balances two requirements: provide as much usable surface as possible and stay within the gait trainer’s footprint.",
       "kind": "cad"
     },
     {
+      "figure": "02",
+      "path": "pediatric-gait-trainer-tray/3D printed grips in fusion.png",
+      "alt": "3D models of the printed grips in Autodesk Fusion",
+      "caption": "3D-printed mounting parts modeled in Autodesk Fusion",
+      "backText": "These are the 3D-printed parts that form part of the tray’s mounting system. The attachment was designed so clinic staff could install or remove the tray without tools.",
+      "kind": "cad"
+    },
+    {
+      "figure": "03",
+      "path": "pediatric-gait-trainer-tray/waterjet-cutting.mp4",
+      "alt": "An abrasive waterjet cutting the acrylic tray",
+      "caption": "Waterjet-cutting the acrylic",
+      "backText": "This fabrication clip shows the abrasive waterjet cutting the clear acrylic that forms the tray surface.",
+      "kind": "video"
+    },
+    {
       "figure": "04",
-      "alt": "FEA result placeholder",
-      "caption": "Von Mises stress plot at 2× rated load",
-      "backText": "The analysis image will document how the tray responds under the selected test load.",
-      "kind": "test"
+      "path": "pediatric-gait-trainer-tray/video of final product.mp4",
+      "alt": "Video showing the finished tray on the pediatric gait trainer",
+      "caption": "Finished tray video",
+      "backText": "This clip shows the completed adaptation. Look for the white 3D-printed parts that form the tool-free mounting system. Notice how they grab onto the existing handles. On the far side of the tray, notice the Velcro straps that hold down the tray and provide an easy way to remove it. The tray is designed to be installed and removed without tools.",
+      "kind": "video"
+    },
+    {
+      "figure": "05",
+      "path": "pediatric-gait-trainer-tray/final product with nothing on top.JPG",
+      "alt": "Finished transparent tray on the gait trainer with an empty surface",
+      "caption": "Finished tray on the gait trainer",
+      "backText": "With the surface clear of toys, you can see the tray’s outline and soft silicone bumper. The tray gives toys and therapy objects a place within reach. The raised silicone edge helps keep them from rolling off. The transparent acrylic lets the child see through all the way to the floor.",
+      "kind": "photo"
+    },
+    {
+      "figure": "06",
+      "path": "pediatric-gait-trainer-tray/finished product on left and second one to have at home with longer tray size on right - the right one does not have the silicone bumper edge applied yet.JPG",
+      "alt": "Finished tray on the left and the longer home-use tray on the right before its silicone edge was fitted. The family liked the tray so much that they requested another one. This way, they could leave one at the daycare and keep a slightly longer one at home.",
+      "caption": "Finished tray and longer home version",
+      "backText": "The finished tray is on the left. The longer version made for use at home is on the right, photographed before its silicone bumper was fitted.",
+      "kind": "photo"
     }
   ]
 }

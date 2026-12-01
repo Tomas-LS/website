@@ -53,7 +53,8 @@
       "photo": "Photograph",
       "cad": "CAD",
       "drawing": "Drawing",
-      "test": "Testing"
+      "test": "Testing",
+      "video": "Video"
     },
     "interactionLabels": {
       "process": {
@@ -86,7 +87,15 @@
         "flipBack": "Flip back",
         "tapToReturn": "Tap to return",
         "showDetailsAccessibleLabelTemplate": "Show details for {figurePrefix} {figure}: {caption}. {alt}",
-        "showImageAccessibleLabelTemplate": "Show image for {figurePrefix} {figure}: {caption}"
+        "showImageAccessibleLabelTemplate": "Show image for {figurePrefix} {figure}: {caption}",
+        "showVideoAccessibleLabelTemplate": "Show video for {figurePrefix} {figure}: {caption}",
+        "playVideoAccessibleLabelTemplate": "Play video: {caption}",
+        "videoFlipForDetails": "Click here to flip",
+        "previousDetailsPage": "Previous details page",
+        "nextDetailsPage": "Next details page",
+        "detailsPageStatus": "Page {page} of {total}",
+        "viewImageFullscreen": "View image full screen",
+        "closeFullscreenImage": "Close full-screen image"
       }
     },
     "placeholderSuffix": "coming soon",
