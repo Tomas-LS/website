@@ -368,26 +368,15 @@
 }
 
 .figure-flip {
-  perspective: 1100px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-}
-
-.figure-flip-button {
-  width: 100%;
-  height: 100%;
 }
 
 .figure-flip-inner {
   position: absolute;
   inset: 0;
   display: block;
-  transform-style: preserve-3d;
-  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.figure-flip[data-flipped="true"] .figure-flip-inner {
-  transform: rotateY(180deg);
+  perspective: 1100px;
 }
 
 .figure-flip-face {
@@ -396,10 +385,66 @@
   display: block;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  /* Rotate each clipped face with its contents as a single surface. */
+  transform: rotateY(0deg);
+  /* Give the browser time to prepare the face layers before the first flip. */
+  will-change: transform;
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .figure-flip-back {
+  transform: rotateY(-180deg);
+  container-type: inline-size;
+}
+
+@container (max-width: 13rem) {
+  .figure-flip-back:has([data-gallery-pagination]) > button > span {
+    display: none;
+  }
+}
+
+.figure-back-text {
+  position: absolute;
+  inset: 1rem 1.25rem 3rem;
+  container-type: size;
+  overflow: clip;
+}
+
+@media (min-width: 40rem) {
+  .figure-back-text {
+    inset-block-start: 1.375rem;
+  }
+}
+
+.figure-back-columns {
+  display: block;
+  /* Use fewer lines on short cards instead of squeezing the text below readable spacing. */
+  line-height: clamp(1.3em, calc((100cqh - 1px) / 6), 1.625em);
+  /* Leave a pixel for layout rounding at the sixth baseline. */
+  height: min(100%, calc(6lh + 1px));
+  column-count: 1;
+  column-gap: 0;
+  column-fill: auto;
+  overflow-wrap: anywhere;
+}
+
+.figure-flip[data-flipped="true"] .figure-flip-face {
   transform: rotateY(180deg);
+}
+
+.figure-flip[data-flipped="true"] .figure-flip-back {
+  transform: rotateY(0deg);
+}
+
+.gallery-fullscreen-image:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: black;
+  cursor: zoom-out;
+  object-fit: contain;
+  scale: none;
+  transform: none;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

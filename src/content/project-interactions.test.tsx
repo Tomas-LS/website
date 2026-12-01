@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { Figure } from "@/components/site/Figure";
 import { HumanStory } from "@/components/site/HumanStory";
@@ -23,8 +23,8 @@ const processFixture: ProcessNode[] = [
     title: "Is the concept ready?",
     body: "Review the concept against the task.",
     branches: [
-      { label: "Proceed", destination: "Deliver the design" },
       { label: "Revise", destination: "Draft a concept" },
+      { label: "Proceed", destination: "S03" },
     ],
   },
   { type: "step", title: "Deliver the design", body: "Prepare the final design." },
@@ -190,9 +190,9 @@ describe("project interaction content", () => {
         sourceIndex: decisionIndex,
         destinationIndex: backwardDestinationIndex,
       }),
-    ).toEqual({ x: 12, y: 138, anchor: "middle", rotate: -90 });
+    ).toEqual({ x: 12, y: 138, anchor: "start", rotate: -90 });
 
-    const bottomBranch = { ...forwardConnection, branchIndex: 0 };
+    const bottomBranch = forwardConnection;
     expect(
       getConnectorPath({
         connection: bottomBranch,
@@ -338,7 +338,7 @@ describe("project interaction content", () => {
     const preparedFixture = prepareProcessNodes(processFixture);
     const decision = preparedFixture.find((node) => node.type === "decision")!;
     if (decision.type !== "decision") throw new Error("Fixture requires a decision node.");
-    const [forwardBranch, backwardBranch] = decision.branches;
+    const [backwardBranch, forwardBranch] = decision.branches;
     const backwardDestination = preparedFixture.find(
       (node) =>
         node.id ===
@@ -373,6 +373,14 @@ describe("project interaction content", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(processLabels.decision)).toBeInTheDocument();
     expect(
+      screen.getByRole("button", {
+        name: formatTemplate(processLabels.stepExpandAccessibleLabel, {
+          number: "03",
+          title: resolveProcessDestination(preparedFixture, "S03").title,
+        }),
+      }),
+    ).toBeInTheDocument();
+    expect(
       screen.getByRole("list", { name: processLabels.decisionBranchesAccessibleLabel }),
     ).toHaveTextContent(
       formatTemplate(processLabels.branchDestinationTemplate, {
@@ -386,6 +394,24 @@ describe("project interaction content", () => {
     expect(
       screen.getByText(backwardBranch!.label).closest("[data-connector-label]"),
     ).toHaveAttribute("data-connector-label", backwardBranch!.label);
+  });
+
+  it("resolves step and decision references independently as nodes are reordered", () => {
+    const nodes = prepareProcessNodes([
+      ...processFixture,
+      { type: "decision", title: "Final review", body: "", branches: [] },
+    ]);
+    for (const reference of ["3", "03", "S3", "S03", "s3", "s03"]) {
+      expect(resolveProcessDestination(nodes, reference).id).toBe("deliver-the-design");
+    }
+    for (const reference of ["D2", "D02", "d2", "d02"]) {
+      expect(resolveProcessDestination(nodes, reference).id).toBe("final-review");
+    }
+    const reversed = [...nodes].reverse();
+    expect(resolveProcessDestination(reversed, "D1").id).toBe("final-review");
+    expect(resolveProcessDestination(reversed, "S1").id).toBe("deliver-the-design");
+    expect(() => resolveProcessDestination(nodes, "4")).toThrow(/outside the numbered steps/);
+    expect(() => resolveProcessDestination(nodes, "D3")).toThrow(/outside the numbered decisions/);
   });
 
   it("keeps only one process step expanded and allows it to collapse", () => {
@@ -497,21 +523,132 @@ describe("project interaction content", () => {
       caption: item.caption,
     });
     const card = screen.getByRole("button", { name: cardLabel });
+    const image = screen.getByRole("img", { name: item.alt });
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(image, "requestFullscreen", { value: requestFullscreen });
+    const fullscreenButton = screen.getByRole("button", { name: labels.viewImageFullscreen });
+    expect(image.closest(".figure-flip-face")).toContainElement(fullscreenButton);
+    fireEvent.click(fullscreenButton);
+    expect(requestFullscreen).toHaveBeenCalledOnce();
+    const exitFullscreen = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperties(document, {
+      fullscreenElement: { configurable: true, value: image },
+      exitFullscreen: { configurable: true, value: exitFullscreen },
+    });
+    try {
+      fireEvent.click(image);
+      expect(exitFullscreen).toHaveBeenCalledOnce();
+    } finally {
+      Reflect.deleteProperty(document, "fullscreenElement");
+      Reflect.deleteProperty(document, "exitFullscreen");
+    }
     expect(card).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText(labels.flipForDetails).closest(".figure-flip-face")).toHaveAttribute(
+      "aria-hidden",
+      "false",
+    );
+    expect(screen.getByText(labels.flipBack).closest(".figure-flip-back")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(screen.getByText(item.backText).closest(".figure-flip-back")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     expect(screen.getByText(labels.flipForDetails)).toBeInTheDocument();
     expect(screen.getByText(labels.tapForDetails)).toBeInTheDocument();
     expect(screen.getByText("Prototype overview")).toBeInTheDocument();
-    fireEvent.click(card);
+    fireEvent.click(image);
     const flippedCard = screen.getByRole("button", { name: imageLabel });
+    expect(screen.queryByRole("button", { name: labels.viewImageFullscreen })).toBeNull();
+    expect(fullscreenButton).toBeDisabled();
     expect(flippedCard).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(labels.flipBack)).toBeInTheDocument();
     expect(screen.getByText(labels.tapToReturn)).toBeInTheDocument();
     expect(screen.getByText("This prototype was tested with users.")).toBeInTheDocument();
-    fireEvent.click(flippedCard);
+    expect(screen.queryByRole("button", { name: labels.nextDetailsPage })).toBeNull();
+    const columns = screen.getByText(item.backText);
+    Object.defineProperties(columns, {
+      clientWidth: { value: 200 },
+      scrollWidth: { value: 400 },
+    });
+    fireEvent.resize(window);
+    fireEvent.click(screen.getByRole("button", { name: labels.nextDetailsPage }));
+    expect(columns).toHaveStyle({ transform: "translateX(-100%)" });
+    expect(flippedCard).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: labels.previousDetailsPage }));
+    expect(columns).toHaveStyle({ transform: "translateX(-0%)" });
+    fireEvent.click(screen.getByText(item.backText));
     expect(screen.getByRole("button", { name: cardLabel })).toHaveAttribute(
       "aria-pressed",
       "false",
     );
+  });
+
+  it("keeps video playback separate from the gallery flip button", () => {
+    const { container } = render(
+      <Figure
+        item={{
+          figure: "03",
+          src: "/fabrication.mp4",
+          alt: "Waterjet cutting the tray",
+          caption: "Waterjet cutting",
+          backText: "The waterjet cuts the acrylic.",
+          kind: "video",
+        }}
+      />,
+    );
+    const video = container.querySelector("video")!;
+    const pause = vi.spyOn(video, "pause").mockImplementation(() => {});
+    const flip = screen.getByRole("button", { name: /Show details/ });
+    expect(flip).toHaveTextContent("Click here to flip");
+    expect(video.closest(".figure-flip-face")).toContainElement(flip);
+    expect(video).not.toHaveAttribute("controls");
+    expect(screen.getByRole("button", { name: /Play video: Waterjet cutting/ })).toBeVisible();
+    expect(flip).not.toContainElement(video);
+    expect(video.closest(".figure-flip")).toContainElement(flip);
+    expect(video).toHaveClass("object-cover");
+    fireEvent.play(video);
+    expect(video).toHaveAttribute("controls");
+    expect(flip).toHaveClass("opacity-0");
+    expect(flip).toBeDisabled();
+    expect(flip).toHaveClass("-translate-y-14");
+    expect(screen.queryByRole("button", { name: /Play video:/ })).not.toBeInTheDocument();
+    expect(video).toHaveClass("object-contain");
+    fireEvent.pause(video);
+    expect(flip).not.toHaveClass("opacity-0");
+    expect(flip).toBeEnabled();
+    expect(video).toHaveClass("object-cover");
+    fireEvent.play(video);
+    fireEvent.ended(video);
+    expect(video).toHaveClass("object-cover");
+    fireEvent.click(video);
+    expect(flip).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(flip);
+    expect(pause).toHaveBeenCalledOnce();
+    expect(video).not.toHaveAttribute("controls");
+    expect(screen.getByText("The waterjet cuts the acrylic.").closest(".figure-flip-back"))
+      .toHaveAttribute("aria-hidden", "false");
+    fireEvent.click(screen.getByRole("button", { name: /Show video/ }));
+    expect(video).toHaveAttribute("controls");
+    vi.useFakeTimers();
+    try {
+      fireEvent.play(video);
+      act(() => vi.advanceTimersByTime(3000));
+      expect(video).not.toHaveAttribute("controls");
+      expect(screen.queryByRole("button", { name: /Play video:/ })).toBeNull();
+      fireEvent.pause(video);
+      fireEvent.pointerMove(video);
+      act(() => vi.advanceTimersByTime(3000));
+      expect(video).not.toHaveAttribute("controls");
+      expect(flip).not.toHaveClass("-translate-y-14");
+      expect(screen.getByRole("button", { name: /Play video:/ })).toBeVisible();
+      fireEvent.pointerMove(video);
+      expect(video).toHaveAttribute("controls");
+      expect(flip).toHaveClass("-translate-y-14");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("also flips gallery placeholders to their configured back text", () => {

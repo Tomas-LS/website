@@ -1,6 +1,6 @@
 import { resolveContentImage } from "./image-paths";
 
-type GalleryKind = "photo" | "cad" | "drawing" | "test";
+type GalleryKind = "photo" | "cad" | "drawing" | "test" | "video";
 
 type ProjectImage = {
   path: string;
@@ -141,15 +141,22 @@ export function resolveProcessDestination(
     throw new Error(`${projectTitle}: process destinations cannot be empty.`);
   }
 
-  if (/^\d+$/.test(trimmed)) {
-    const position = Number(trimmed);
-    if (position >= 1 && position <= nodes.length) return nodes[position - 1]!;
+  const numberedReference = /^([sd]?)(\d+)$/i.exec(trimmed);
+  const idMatches = nodes.filter((node) => node.id === trimmed);
+  if (numberedReference) {
+    const type = numberedReference[1]?.toLowerCase() === "d" ? "decision" : "step";
+    const position = Number(numberedReference[2]);
+    const destination = nodes.filter((node) => node.type === type)[position - 1];
+    if (destination && idMatches.some((node) => node !== destination)) {
+      throw new Error(`${projectTitle}: process destination "${trimmed}" matches both an ID and a different numbered node.`);
+    }
+    if (destination) return destination;
+    if (idMatches.length === 1) return idMatches[0]!;
     throw new Error(
-      `${projectTitle}: process destination "${trimmed}" is outside node positions 1-${nodes.length}.`,
+      `${projectTitle}: process destination "${trimmed}" is outside the numbered ${type}s.`,
     );
   }
 
-  const idMatches = nodes.filter((node) => node.id === trimmed);
   if (idMatches.length === 1) return idMatches[0]!;
   if (idMatches.length > 1) {
     throw new Error(`${projectTitle}: process destination "${trimmed}" matches multiple IDs.`);
@@ -188,7 +195,7 @@ export function resolveProcessDestination(
   if (exactTitleMatch) return exactTitleMatch.nodes[0]!;
 
   throw new Error(
-    `${projectTitle}: process destination "${trimmed}" is unresolved (use an ID, title, or 1-based position).`,
+    `${projectTitle}: process destination "${trimmed}" is unresolved (use an ID, title, step number, or D-prefixed decision number).`,
   );
 }
 
@@ -205,10 +212,9 @@ export function getProcessConnections(
   const connections: ProcessConnection[] = [];
   preparedNodes.forEach((node, index) => {
     if (node.type === "step") {
-      const destinationReference = node.next ?? preparedNodes[index + 1]?.id;
-      const destination = destinationReference
-        ? resolveProcessDestination(preparedNodes, destinationReference, projectTitle).id
-        : undefined;
+      const destination = node.next !== undefined
+        ? resolveProcessDestination(preparedNodes, node.next, projectTitle).id
+        : preparedNodes[index + 1]?.id;
       if (destination) {
         if (!nodeIds.has(destination)) {
           throw new Error(

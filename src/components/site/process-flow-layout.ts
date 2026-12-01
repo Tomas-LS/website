@@ -12,8 +12,8 @@ export type ProcessNodePosition = {
 const connectorClearance = 16;
 
 function decisionAnchor(position: ProcessNodePosition, branchIndex: number) {
-  if (branchIndex === 0) return { x: position.centerX, y: position.bottom };
-  if (branchIndex === 1) return { x: position.left, y: position.centerY };
+  if (branchIndex === 0) return { x: position.left, y: position.centerY };
+  if (branchIndex === 1) return { x: position.centerX, y: position.bottom };
   return { x: position.right, y: position.centerY };
 }
 
@@ -40,7 +40,7 @@ export function getConnectorPath({
   if (connection.kind === "branch" && sourceNode.type === "decision") {
     const branchIndex = connection.branchIndex ?? 0;
     const anchor = decisionAnchor(position, branchIndex);
-    if (branchIndex === 0) {
+    if (branchIndex === 1) {
       if (destinationIndex === sourceIndex + 1 && destinationPosition.top >= position.bottom + 8) {
         return [`M ${anchor.x} ${anchor.y}`, `V ${destinationPosition.top - 8}`].join(" ");
       }
@@ -57,7 +57,7 @@ export function getConnectorPath({
         `H ${destinationPosition.left}`,
       ].join(" ");
     }
-    if (branchIndex === 1) {
+    if (branchIndex === 0) {
       return [
         `M ${anchor.x} ${anchor.y}`,
         `H ${laneX}`,
@@ -106,14 +106,14 @@ export function getConnectorLabelPosition({
   if (connection.kind !== "branch" || sourceNode.type !== "decision") return null;
   const branchIndex = connection.branchIndex ?? 0;
   const anchor = decisionAnchor(position, branchIndex);
-  if (branchIndex === 0) {
+  if (branchIndex === 1) {
     return { x: anchor.x + 8, y: anchor.y + 18, anchor: "start" as const, rotate: 0 };
   }
-  if (branchIndex === 1) {
+  if (branchIndex === 0) {
     return {
       x: laneForLabel(position, lane, "left"),
       y: position.centerY - 12,
-      anchor: "middle" as const,
+      anchor: "start" as const,
       rotate: -90,
     };
   }

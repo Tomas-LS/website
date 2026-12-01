@@ -72,8 +72,8 @@
       "title": "Does the grip fit the task?",
       "body": "",
       "branches": [
-        { "label": "Yes", "destination": "Fabrication" },
-        { "label": "No — refine", "destination": "Parametric modelling" }
+        { "label": "No — refine", "destination": "Parametric modelling" },
+        { "label": "Yes", "destination": "Fabrication" }
       ]
     },
     {
