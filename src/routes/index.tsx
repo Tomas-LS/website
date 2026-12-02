@@ -194,11 +194,11 @@ export function HomePage() {
               </h2>
               <p className="mt-3 text-muted-foreground">{homeContent.contactBand.body}</p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="accent">
+            <div className="grid max-w-full grid-cols-2 gap-3 md:shrink-0">
+              <Button asChild size="lg" variant="accent" className="w-full px-4">
                 <Link to="/contact">{homeContent.contactBand.contactButton}</Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" variant="outline" className="w-full px-4">
                 <Link to="/about">{homeContent.contactBand.aboutButton}</Link>
               </Button>
             </div>

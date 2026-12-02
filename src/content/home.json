@@ -43,7 +43,7 @@
     "index": "01",
     "eyebrow": "Specialisation",
     "title": "Mechanical design where the user comes first.",
-    "lead": "My work sits between mechanical engineering and rehabilitation — making devices that are strong, light and simple enough to use every day.",
+    "lead": "My work sits between mechanical engineering and rehabilitation.\n\u00a0↳ Making devices that are strong, light and simple enough to use every day.",
     "areas": [
       {
         "icon": "accessibility",
@@ -71,7 +71,7 @@
     "index": "02",
     "eyebrow": "Selected work",
     "title": "Featured projects",
-    "lead": "Case studies from my university internships — from problem definition through fabrication and testing.",
+    "lead": "Case studies from my university internships. \n\u00a0↳ From problem definition through fabrication and testing.",
     "allProjectsButton": "All projects"
   },
   "process": {

@@ -5,7 +5,9 @@
     "heading.eyebrow": "Small label above the main About heading.",
     "introduction.primary": "Main About heading.",
     "introduction.secondary": "Introductory paragraph below the heading; {name} is filled from the profile.",
+    "motivation": "Motivation section between the introduction and Background; paragraphs are displayed in order.",
     "background": "Background section label, heading, and biography paragraphs displayed in order.",
+    "experience.showMonths": "Set to true to show the full month-and-year dates stored in each entry; false shows years only.",
     "experience.entries": "Education and experience timeline cards. Each entry contains its date, role, organisation, description, and icon key; add or remove entries as needed.",
     "interests.items": "Areas of work displayed in order; add or remove list entries as needed.",
     "goals": "Professional-goals section copy and its contact button."
@@ -19,7 +21,16 @@
   },
   "introduction": {
     "primary": "A mechanical engineer who designs with people, not just for them.",
-    "secondary": "I'm {name}, a mechanical engineer focused on assistive technology. I enjoy the moment a device stops being a prototype and becomes part of someone's daily routine."
+    "secondary": "I'm {name}, a mechanical engineer motivated by the opportunity to use creativity and engineering to improve people's everyday lives. My work focuses on designing and adapting assistive technologies that respond to individual needs.\n\nThrough this portfolio, I share the projects that have allowed me to turn this motivation into practical solutions for others."
+  },
+  "motivation": {
+    "index": "00",
+    "eyebrow": "Motivation",
+    "title": "What inspires me",
+    "paragraphs": [
+      "What inspires me most is the opportunity to make a meaningful difference in someone's life, one person at a time.",
+      "I believe engineering is not just about creating functional solutions, but about helping people feel more comfortable, independent, and confident in their everyday lives. Whether it's pursuing a passion, accomplishing a personal goal, or simply navigating daily activities with greater ease, I find purpose in developing technology that adapts to people's needs and helps them live life on their own terms."
+    ]
   },
   "background": {
     "index": "01",
@@ -32,29 +43,37 @@
     ]
   },
   "experience": {
+    "showMonths": false,
     "index": "02",
     "eyebrow": "Experience & education",
     "title": "Internships and studies",
     "entries": [
       {
-        "period": "2025",
-        "title": "Mechanical Engineering Intern",
-        "organisation": "Rehabilitation Engineering Lab, University Hospital",
-        "body": "Designed and tested custom wheelchair adaptations with clinicians and users; produced manufacturing drawings and FEA reports.",
+        "period": "August 2025 – May 2026",
+        "title": "Assistive Technology Engineering — Capstone & Internship",
+        "organisation": "Penn State Speech, Language, and Hearing Clinic · State College, PA",
+        "body": "Progressed from a team capstone to an individual engineering internship, collaborating with speech-language pathologists to develop custom communication, computer-access, and mobility adaptations. Work included joystick and switch systems, eye-gaze smartphone access, household-device control, and gait-trainer trays.",
         "icon": "briefcase"
       },
       {
-        "period": "2024",
-        "title": "Product Design Intern",
-        "organisation": "Occupational Therapy Partner Program",
-        "body": "Developed parametric 3D-printed assistive grips and trained therapists to customise and print them in-house.",
+        "period": "September 2022 – May 2024",
+        "title": "Science & Engineering Peer Tutor",
+        "organisation": "Penn State",
+        "body": "Provided weekly drop-in support in mathematics, chemistry, physics, and thermodynamics, helping students develop problem-solving strategies and strengthen core concepts.",
         "icon": "briefcase"
       },
       {
-        "period": "2021 – 2026",
-        "title": "MEng Mechanical Engineering",
-        "organisation": "University of Engineering",
-        "body": "Focus on mechanical design, biomechanics and product development. Final-year project in assistive mobility.",
+        "period": "September 2022 – April 2023",
+        "title": "Undergraduate Research",
+        "organisation": "Penn State Abington",
+        "body": "Conducted a two-semester chemistry research project on experimental methodology and energy losses on calorimetry studies, designing and testing procedures to improve laboratory efficiency.",
+        "icon": "flask"
+      },
+      {
+        "period": "August 2021 – May 2026",
+        "title": "B.S. in Mechanical Engineering",
+        "organisation": "Penn State College of Engineering · University Park, PA",
+        "body": "GPA: 3.93. Dean’s List in all eight semesters. Student Chemistry Award, Penn State Abington (2023). Coursework included programming, mechanical engineering design methodology, AI: Large Language Models (LLMs), their uses, and how they work, and Augmentative and Alternative Communication (AAC) courses.",
         "icon": "graduation"
       }
     ]
@@ -74,7 +93,7 @@
     "index": "04",
     "eyebrow": "Goals",
     "title": "Professional goals",
-    "lead": "I'm looking to join a product development or rehabilitation engineering team where I can take assistive devices from user research through to manufacture — and keep learning from the people who use them.",
+    "lead": "I've always enjoyed building things, exploring creative ideas, and finding practical solutions to challenges. What draws me to mechanical engineering is the opportunity to turn those ideas into something tangible. Through assistive technology, I've found a field where my enthusiasm for designing and creating can come together with my passion for helping others.\n\nMy professional goal is to develop and adapt technologies that respond to people's individual needs, making everyday activities easier and allowing them to pursue their interests with greater independence. I find it especially rewarding to know that a device I've helped create could become part of someone's daily life, opening up possibilities that may have previously been difficult to access. This is the kind of work I hope to dedicate my engineering career to.\n\n",
     "contactButton": "Get in touch"
   }
 }
