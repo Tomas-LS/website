@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { GraduationCap, Briefcase } from "lucide-react";
+import { GraduationCap, Briefcase, FlaskConical } from "lucide-react";
 
 import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
@@ -14,6 +14,8 @@ function getTimelineIcon(key: string) {
       return Briefcase;
     case "graduation":
       return GraduationCap;
+    case "flask":
+      return FlaskConical;
     default:
       throw new Error(`Unknown timeline icon "${key}".`);
   }
@@ -43,9 +45,27 @@ function AboutPage() {
         eyebrow={aboutContent.heading.eyebrow}
         title={aboutContent.introduction.primary}
         lead={aboutContent.introduction.secondary.replace("{name}", site.name)}
+        contentClassName="py-12 md:py-16"
       />
 
-      <section className="py-16 md:py-24">
+      <section className="border-b py-12 md:py-16">
+        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+          <Reveal>
+            <SectionHeading
+              index={aboutContent.motivation.index}
+              eyebrow={aboutContent.motivation.eyebrow}
+              title={aboutContent.motivation.title}
+            />
+          </Reveal>
+          <Reveal className="space-y-5 text-[1.05rem] leading-relaxed text-muted-foreground">
+            {aboutContent.motivation.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="whitespace-pre-line">{paragraph}</p>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="py-12 md:py-16">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           <Reveal>
             <SectionHeading
@@ -62,7 +82,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y bg-surface-2 py-16 md:py-24">
+      <section className="border-y bg-surface-2 py-12 md:py-16">
         <div className="container-page">
           <Reveal>
             <SectionHeading
@@ -74,6 +94,9 @@ function AboutPage() {
           <ol className="mt-12 space-y-4">
             {aboutContent.experience.entries.map((entry, i) => {
               const Icon = getTimelineIcon(entry.icon);
+              const period = aboutContent.experience.showMonths
+                ? entry.period
+                : [...new Set(entry.period.match(/\b\d{4}\b/g) ?? [entry.period])].join(" – ");
               return (
                 <Reveal
                   as="li"
@@ -83,7 +106,7 @@ function AboutPage() {
                 >
                   <div className="flex items-center gap-3 md:flex-col md:items-start">
                     <Icon className="size-5 text-accent" aria-hidden />
-                    <span className="font-mono text-sm text-muted-foreground">{entry.period}</span>
+                    <span className="font-mono text-sm text-muted-foreground">{period}</span>
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold">{entry.title}</h3>
@@ -97,8 +120,8 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16 md:py-24">
-        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <section className="bg-surface py-12 md:py-16">
+        <div className="container-page grid gap-x-12 gap-y-20 md:gap-y-28 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <SectionHeading
               index={aboutContent.interests.index}

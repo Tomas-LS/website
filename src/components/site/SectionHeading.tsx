@@ -21,7 +21,7 @@ export function SectionHeading({ index, eyebrow, title, lead, inverse, className
       </p>
       <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-[2.6rem]">{title}</h2>
       {lead && (
-        <p className={cn("mt-5 text-lg leading-relaxed", inverse ? "text-inverse-muted" : "text-muted-foreground")}>
+        <p className={cn("mt-5 whitespace-pre-line text-lg leading-relaxed", inverse ? "text-inverse-muted" : "text-muted-foreground")}>
           {lead}
         </p>
       )}
