@@ -49,7 +49,7 @@ function AboutPage() {
       />
 
       <section className="border-b py-12 md:py-16">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <div className="container-page grid gap-5 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <SectionHeading
               index={aboutContent.motivation.index}
@@ -66,7 +66,7 @@ function AboutPage() {
       </section>
 
       <section className="py-12 md:py-16">
-        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <div className="container-page grid gap-5 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <SectionHeading
               index={aboutContent.background.index}

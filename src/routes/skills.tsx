@@ -35,10 +35,12 @@ function SkillsPage() {
               delay={(i % 2) * 80}
               className="rounded-md border bg-card p-7 shadow-card md:p-9"
             >
-              <div className="flex items-baseline justify-between">
-                <h2 className="text-2xl font-semibold">{group.title}</h2>
-                <span className="font-mono text-sm text-accent">{group.code}</span>
-              </div>
+              <p className="eyebrow flex items-center gap-3 text-accent">
+                <span>{group.code}</span>
+                <span aria-hidden className="h-px w-8 bg-current" />
+                {skillsContent.heading.eyebrow}
+              </p>
+              <h2 className="mt-2 whitespace-pre-line text-2xl font-semibold">{group.title}</h2>
               <ul className="mt-6 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <li key={item} className="rounded-sm border bg-secondary px-3 py-1.5 text-sm">
@@ -46,6 +48,15 @@ function SkillsPage() {
                   </li>
                 ))}
               </ul>
+              {"tools" in group && group.tools && group.tools.length > 0 && (
+                <ul className="mt-5 flex flex-wrap gap-2 border-t pt-5">
+                  {group.tools.map((tool) => (
+                    <li key={tool} className="rounded-sm border bg-secondary px-3 py-1.5 text-sm">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Reveal>
           ))}
         </div>

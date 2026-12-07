@@ -49,7 +49,7 @@ type ProjectData = {
   metrics: { value: string; label: string }[];
   problem: string;
   requirements: string[];
-  approach: string;
+  initialAssessment: string;
   humanStory: { abstract: string; detail: string };
   processFlow: ProcessNode[];
   outcome: string;

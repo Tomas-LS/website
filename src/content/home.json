@@ -16,7 +16,7 @@
     "title": "{name} — Engineering for a More Accessible World",
     "description": "Mechanical engineer designing wheelchair adaptations, accessibility solutions and custom assistive devices for people with disabilities."
   },
-  "intro": "Add a short introduction here.",
+  "intro": "Bringing mechanical design, electronics and software together to help people communicate, participate and do more on their own terms.",
   "hero": {
     "titleParts": {
       "prefix": "Engineering for a More ",
@@ -35,35 +35,35 @@
     "contactButton": "Get in touch",
     "stats": [
       { "value": "{projectCount}", "label": "Case studies" },
-      { "value": "2", "label": "Internships" },
-      { "value": "15+", "label": "Users involved" }
+      { "value": "2", "label": "Capstone & internship" },
+      { "value": "", "label": "" }
     ]
   },
   "specialisation": {
     "index": "01",
     "eyebrow": "Specialisation",
-    "title": "Mechanical design where the user comes first.",
-    "lead": "My work sits between mechanical engineering and rehabilitation.\n\u00a0↳ Making devices that are strong, light and simple enough to use every day.",
+    "title": "Designed for the person. Built for everyday life.",
+    "lead": "Working with users, families and clinicians, I turn individual needs into devices and adaptations that fit into daily life.",
     "areas": [
       {
         "icon": "accessibility",
-        "title": "Wheelchair adaptations",
-        "body": "Mounts, trays, positioning aids and frame modifications that fit the chair and the person in it."
+        "title": "Wheelchair & mobility adaptations",
+        "body": "Tailored mounts, trays and accessories designed to improve comfort and accessibility, creating solutions that fit the person and their daily routines."
       },
       {
         "icon": "helping",
-        "title": "Assistive devices",
-        "body": "Custom mechanical tools for daily living, shaped around grip, reach and strength."
+        "title": "Communication & computer access",
+        "body": "Joysticks, eye-gaze, apps, and more; tools and software that help people express themselves and access their computers and smartphones."
       },
       {
         "icon": "cog",
-        "title": "Accessibility solutions",
-        "body": "Ramps, access aids and environmental fixes that remove barriers in the built world."
+        "title": "Accessible controls & interaction",
+        "body": "Electronics and software that help people operate devices and interact with their surroundings."
       },
       {
         "icon": "users",
-        "title": "User-centred design",
-        "body": "Co-design with users and therapists, from first interview to field-tested prototype."
+        "title": "Co-design with people & clinicians",
+        "body": "Working with users, families and therapists to understand needs, test prototypes and refine designs through feedback."
       }
     ]
   },

@@ -159,10 +159,10 @@ function ProjectPage() {
               </ul>
             </Block>
             <Block
-              n={projectsContent.detail.sections.approach.number}
-              title={projectsContent.detail.sections.approach.title}
+              n={projectsContent.detail.sections.initialAssessment.number}
+              title={projectsContent.detail.sections.initialAssessment.title}
             >
-              <p>{project.approach}</p>
+              <p>{project.initialAssessment}</p>
             </Block>
             <ProcessFlow
               number={projectsContent.detail.sections.process.number}

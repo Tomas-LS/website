@@ -2,54 +2,104 @@
   "_comments": {
     "meta": "Skills-page browser and search-result copy.",
     "heading": "Page heading and lead paragraph.",
-    "groups": "Skill groups render in array order. Each group has a heading, display code, and skill list; add or remove groups or list entries as needed."
+    "groups": "Skill groups render in array order. Each group has a heading, display code, skill list (items), and optional software list (tools), displayed below a divider. Add or remove groups or list entries as needed."
   },
   "meta": {
     "title": "Skills & Tools — {name}",
-    "description": "CAD software, mechanical design, prototyping, fabrication, material selection and product development skills."
+    "description": "Mechanical engineering, programming, electronics, AAC, fabrication, materials and language skills for assistive technology development."
   },
   "heading": {
     "eyebrow": "Skills & tools",
     "title": "From first sketch to finished part.",
-    "lead": "The software, methods and workshop skills I use to design, analyse and build assistive devices."
+    "lead": "The mechanical design, programming, electronics and AAC skills I use to develop assistive technology, alongside my workshop experience, software tools and languages."
   },
   "groups": [
     {
-      "title": "CAD Software",
+      "title": "Mechanical Engineering",
       "code": "01",
-      "items": ["SolidWorks (CSWA)", "Autodesk Fusion 360", "CATIA V5", "AutoCAD", "GD&T drawings"]
+      "items": [
+        "Concept evaluation",
+        "Simulation & motion studies",
+        "Finite element analysis (FEA)",
+        "Prototype testing & validation"
+      ],
+      "tools": [
+        "SolidWorks",
+        "Autodesk Fusion 360",
+        "SketchUp",
+        "MATLAB"
+      ]
     },
     {
-      "title": "Mechanical Design",
+      "title": "Computer Science & Engineering",
       "code": "02",
       "items": [
-        "Mechanism & linkage design",
-        "FEA / static analysis",
-        "Tolerance stack-ups",
-        "Ergonomics & anthropometry",
-        "Design for assembly"
+        "Python & C++",
+        "Arduino & ESP32 microcontrollers",
+        "Printed Circuit Board (PCB) design"
+      ],
+      "tools": [
+        "EasyEDA",
+        "Arduino IDE",
+        "VS Code & GitHub",
+        "ChatGPT/Codex",
+        "Copilot"
       ]
     },
     {
-      "title": "Prototyping & Fabrication",
+      "title": "Assistive Communication & Mobility",
       "code": "03",
       "items": [
-        "FDM & SLA 3D printing",
-        "CNC milling & turning",
-        "TIG welding",
-        "Laser cutting",
-        "Workshop hand tools"
+        "Augmentative and Alternative Communication (AAC)",
+        "Eye Gaze & Eye-Tracking Technology",
+        "Environmental Control Systems (ECS)",
+        "Individualized Hardware & Software Adaptation"
+      ],
+      "tools": [
+        "Communicator 5",
+        "TD Snap",
+        "TD Talk",
+        "TD Control",
+        "TD Browse",
+        "TD Phone"
       ]
     },
     {
-      "title": "Materials & Product Development",
+      "title": "Fabrication & Prototyping",
       "code": "04",
       "items": [
+        "Power tools",
+        "Woodworking",
+        "CNC milling & turning",
+        "Abrasive waterjet & laser cutting",
+        "TIG & MIG welding",
+        "Soldering & PCB assembly",
+        "Filament (FDM) & resin (SLA) 3D printing"
+      ],
+      "tools": [
+        "PrusaSlicer",
+        "Bambu Studio"
+      ]
+    },
+    {
+      "title": "Materials & User-Centred Development",
+      "code": "05",
+      "items": [
         "Aluminium & steel alloys",
+        "Solid & composite woods",
         "Engineering polymers (TPU, PETG, HDPE)",
-        "Material selection (Ashby)",
-        "User testing & co-design",
-        "ISO 7176 / EN 12183 awareness"
+        "Acrylic & polycarbonate (PMMA, PC)",
+        "Silicone",
+        "User testing & co-design"
+      ]
+    },
+    {
+      "title": "Languages",
+      "code": "06",
+      "items": [
+        "Spanish — native",
+        "English — native level",
+        "French — in progress"
       ]
     }
   ]

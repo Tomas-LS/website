@@ -30,7 +30,7 @@ export function HumanStory({
         {title}
       </h2>
       <div className="max-w-2xl text-[1.05rem] leading-relaxed text-muted-foreground">
-        <p>{story.abstract}</p>
+        <p className="whitespace-pre-line">{story.abstract}</p>
         <div
           id={detailId}
           className="story-disclosure"
@@ -39,7 +39,7 @@ export function HumanStory({
           inert={!isOpen}
         >
           <div className="min-h-0 overflow-hidden">
-            <p className="pt-4">{story.detail}</p>
+            <p className="whitespace-pre-line pt-4">{story.detail}</p>
           </div>
         </div>
         <button

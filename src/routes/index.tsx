@@ -72,7 +72,7 @@ export function HomePage() {
             </div>
             <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t pt-6">
               {homeContent.hero.stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col-reverse gap-1">
+                <div key={stat.label} className="flex flex-col-reverse justify-end gap-1">
                   <dt className="eyebrow text-[0.6rem] text-muted-foreground">{stat.label}</dt>
                   <dd className="font-display text-3xl font-semibold text-primary">
                     {stat.value.replace("{projectCount}", String(projects.length))}

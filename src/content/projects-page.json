@@ -43,7 +43,7 @@
       "humanStory": { "number": "00", "title": "The Human Story" },
       "problem": { "number": "01", "title": "Problem definition" },
       "requirements": { "number": "02", "title": "User requirements" },
-      "approach": { "number": "03", "title": "Engineering approach" },
+      "initialAssessment": { "number": "03", "title": "Initial Assessment" },
       "process": { "number": "04", "title": "Design and fabrication process" },
       "outcome": { "number": "05", "title": "Final outcome" },
       "gallery": { "number": "06", "title": "Gallery, CAD & drawings" }

@@ -14,7 +14,7 @@
     "metrics": "Short results and measurements displayed beneath the cover image.",
     "problem": "Problem definition paragraph.",
     "requirements": "User and engineering requirements, listed in display order.",
-    "approach": "Engineering approach summary.",
+    "initialAssessment": "Initial assessment or engineering approach summary.",
     "humanStory": "The human story shown before the numbered engineering sections; abstract stays visible and detail expands on request.",
     "processFlow": "Ordered design and fabrication nodes. IDs are generated automatically from titles. Use a title, generated ID, or 1-based position to reference destinations; omitted step next follows the next node.",
     "outcome": "Project result and impact.",
@@ -46,7 +46,7 @@
     "Slip-resistant in wet conditions",
     "Fold to fit behind a shop counter"
   ],
-  "approach": "I sized extruded side rails using beam theory, then verified with FEA. A continuous hinge and interlocking channel let the two halves self-align when unfolded.",
+  "initialAssessment": "I sized extruded side rails using beam theory, then verified with FEA. A continuous hinge and interlocking channel let the two halves self-align when unfolded.",
   "humanStory": {
     "abstract": "A single entrance step can keep a wheelchair user from entering a small shop, even when the people inside are ready to help.",
     "detail": "Permanent access work is not always possible in a compact, older building. A ramp that staff can carry and deploy offers another option, but only if it is light enough to handle, stable under a powered chair and small enough to store behind the counter."

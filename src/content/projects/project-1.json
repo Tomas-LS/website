@@ -14,7 +14,7 @@
     "metrics": "Short results and measurements displayed beneath the cover image.",
     "problem": "Problem definition paragraph.",
     "requirements": "User and engineering requirements, listed in display order.",
-    "approach": "Engineering approach summary.",
+    "initialAssessment": "Initial assessment or engineering approach summary.",
     "humanStory": "The human story shown before the numbered engineering sections; abstract stays visible and detail expands on request.",
     "processFlow": "Ordered design and fabrication nodes. IDs are generated automatically from titles. Use a title, generated ID, or 1-based position to reference destinations; omitted step next follows the next node.",
     "outcome": "Project result and impact.",
@@ -27,7 +27,7 @@
   "category": "Gait Trainer Adaptation",
   "year": "2026",
   "role": "Design lead, mechanical design & testing",
-  "duration": "14 weeks",
+  "duration": "7 weeks",
   "context": "University internship — Penn State's Speech, Language, and Hearing Clinic",
   "tools": ["Autodesk Fusion", "Abrasive waterjet cutting", "3D printing"],
   "cover": {
@@ -39,7 +39,12 @@
     { "value": "1.7 kg", "label": "Total weight" },
     { "value": "< 10 s", "label": "Installation time" }
   ],
-  "problem": "One of the clinic's pediatric patients using a gait trainer required a transparent tray that would not obstruct their view or cause discomfort during therapy sessions. The clinic needed a solution that could be installed and removed without tools.",
+  "humanStory": {
+    "abstract": "[Name], a young child with cerebral palsy, needed a new bespoke gait trainer tray to play and participate in everyday activities with greater comfort and independence. But there's more...",
+    "detail": "Like many two-year-olds, [Name] loves to play and explore the world around him. Living with cerebral palsy, he uses a gait trainer to support his mobility and participate in everyday activities. While receiving support for his communication development at the Penn State Speech-Language and Hearing Clinic, his family and therapists identified a challenge with his existing gait trainer tray.\n\nThe tray was supported on only one side, making it unstable during use. Without raised edges, toys and other objects would frequently fall off, while its opaque surface prevented him from seeing his feet and the ground beneath him as he walked.\n\nWhen the speech-language pathologists approached me, I was excited by the opportunity to develop a solution specifically for him. Together with his guardian and therapists, I explored different designs and refined them based on their feedback. Starting with a cardboard prototype, I gradually developed a transparent acrylic tray with a silicone edge that could be easily attached and removed.\n\nWhat stayed with me most was his reaction. Seeing him eagerly engage with the toys in front of him was an incredibly rewarding moment. A few days later, his family reached out to request a second tray, allowing him to have one at daycare and a slightly larger one at home.\n\nFor me, this project represents what I love about assistive engineering. An everyday object, when thoughtfully redesigned around someone's needs, can open up new opportunities for them to engage with the world. Being able to contribute to those experiences through something I designed and built is what continues to inspire my work.\n\nThe child's name has been changed to protect his privacy and no images of him have been taken nor will be shown."
+  },
+
+  "problem": "The gait trainer required a transparent tray that would not obstruct his view or cause discomfort during therapy sessions. The clinic needed a solution that could be installed and removed without tools.",
 
   "requirements": [
     "Quickly (<10 s) and easily attach and detach from the gait trainer without tools",
@@ -47,11 +52,7 @@
     "Safe, soft edges that also work to prevent toys and objects from rolling off the tray",
     "Cover as much area as possible while staying within the gait trainer's footprint"
   ],
-  "approach": "",
-  "humanStory": {
-    "abstract": "A pediatric gait trainer needed a tray that let a child keep a clear view of their surroundings while keeping therapy objects close at hand.",
-    "detail": "The tray had to support the rhythm of a therapy session without becoming an obstacle: transparent material keeps the view open, soft edges help keep objects on the surface, and a tool-free mount makes it quick to take the tray on or off."
-  },
+  "initialAssessment": "I met with the speech-language pathologists and clinicians to understand how he used the trainer and where the existing tray was getting in the way. We talked through what the child, his family, and clinic staff needed from a replacement and explored possible solutions together. Those early conversations helped me decide what to prioritise before sketching. The clinicians stayed involved as new questions came up during design and fabrication.",
   "processFlow": [
     {
       "type": "step",

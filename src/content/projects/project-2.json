@@ -14,7 +14,7 @@
     "metrics": "Short results and measurements displayed beneath the cover image.",
     "problem": "Problem definition paragraph.",
     "requirements": "User and engineering requirements, listed in display order.",
-    "approach": "Engineering approach summary.",
+    "initialAssessment": "Initial assessment or engineering approach summary.",
     "humanStory": "The human story shown before the numbered engineering sections; abstract stays visible and detail expands on request.",
     "processFlow": "Ordered design and fabrication nodes. IDs are generated automatically from titles. Use a title, generated ID, or 1-based position to reference destinations; omitted step next follows the next node.",
     "outcome": "Project result and impact.",
@@ -46,7 +46,7 @@
     "Accept standard cutlery handles from 8 to 14 mm wide",
     "Allow a therapist to adjust fit without CAD experience"
   ],
-  "approach": "I built a parametric Fusion 360 model driven by five hand measurements, so a therapist enters values and exports a printable file. Soft TPU zones were added where users reported pressure points.",
+  "initialAssessment": "I built a parametric Fusion 360 model driven by five hand measurements, so a therapist enters values and exports a printable file. Soft TPU zones were added where users reported pressure points.",
   "humanStory": {
     "abstract": "When an everyday grip does not fit, a simple task like holding a utensil or pen can take extra effort and make existing aids hard to use.",
     "detail": "Therapists often have to adapt off-the-shelf grips by hand, but each person holds tools differently. The project makes that fitting process more personal: a small set of measurements shapes a grip around the user's hand and the task they want to do."
