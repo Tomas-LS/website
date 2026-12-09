@@ -4,123 +4,93 @@
     "relatedProject": "Link alongside the outcome. Use the other case study’s slug and an action label.",
     "processFlow": "A step follows the next node unless next is set. Use node titles or generated IDs for destinations. Decision branches are ordered left, bottom, right.",
     "gallery": "Use paths relative to src/assets. If a figure has no path, the page displays a labelled placeholder.",
-    "pendingOwnerInput": "Add specific capstone testing, observed results, or clinician feedback if documented. Confirm the original mount’s exact limitation here if it can be shared."
+    "pendingOwnerInput": "Add the board revision and fabrication details, how the range test was run, the number of signals checked, and any documented device-specific observations."
   },
   "order": 2,
   "slug": "wheelchair-mounted-controls-part-1",
   "title": "Wheelchair-Mounted Controls for Communication and Play — Part I",
-  "summary": "For my capstone, I integrated joystick access to a speech-generating device and built wireless switch controls for toys and household appliances.",
-  "category": "Engineering Capstone",
+  "summary": "I built ESP32-based wireless controls and adapted five toys and kitchen appliances so a child could operate them with two large switches.",
+  "category": "Wireless Controls and Device Adaptations",
   "year": "2025",
   "role": "Assistive technology engineering student",
-  "duration": "15 weeks",
+  "duration": "15 weeks (capstone)",
   "context": "Penn State Speech, Language, and Hearing Clinic",
   "tools": [
-    "3D-printing",
-    "Tobii Dynavox I-13",
-    "Jelly Bean switches",
     "ESP32",
-    "3D printing"
+    "Jelly Bean switches",
+    "Printed circuit boards"
   ],
   "cover": {
-    "path": "wheelchair-mounted-controls-part-1/joystick-on-printed-mount.jpg",
-    "alt": "White joystick with a blue ball handle fitted to the original 3D-printed mount"
+    "path": "wheelchair-mounted-controls-part-1/wireless-board-bench-setup.jpg",
+    "alt": "A wireless control board on a workbench with test probes connected"
   },
   "metrics": [
-    { "value": "2", "label": "Control modes" },
-    { "value": "2", "label": "Large switches" },
-    { "value": "5", "label": "Devices adapted" }
+    { "value": "15 m", "label": "Wireless control tested" },
+    { "value": "5", "label": "Devices adapted" },
+    { "value": "2", "label": "Switch inputs" }
   ],
   "humanStory": {
-    "abstract": "A child who used a wheelchair needed ways to operate a communication device and take an active part in play. The controls had to work within the movements available to the child.",
-    "detail": "For the child, moving a cursor on a screen and making a toy respond were different ways to take part. A joystick could provide access to the speech device, but moving that joystick far enough in some directions was difficult. Large switches offered a separate way to interact with objects such as a toy car or a bubble machine.\n\nThe project gave those two activities their own controls. The joystick moved the pointer for communication and computer access; the switches sent commands to a selected toy or appliance."
+    "abstract": "A child who used a wheelchair needed a way to make toys respond without having to reach their built-in controls. I built a system that let the child use the same pair of large switches for several activities.",
+    "detail": "The toys and appliances had different controls, but the child didn’t need to learn a different setup for each one. A caregiver selected an adapted device, and a switch press sent a wireless command to it.\n\nA toy car, a storytelling toy, and a bubble machine offered different ways to play. Adapting a blender and stand mixer extended the same approach to kitchen activities."
   },
-  "problem": "The child needed a way to control the pointer on a Tobii Dynavox I-13 speech-generating device without relying on joystick movements beyond a comfortable range. Play and other activities posed a separate challenge: the child needed a way to activate physical devices without using their built-in controls.",
+  "problem": "The child needed an accessible way to operate toys and appliances whose built-in controls were not suitable. The challenge was to make two large switches work with several different devices without running a cable from the wheelchair to each one.",
   "requirements": [
-    "Use a wheelchair-mounted joystick to move the on-screen pointer while retaining the I-13’s speech synthesis.",
-    "Reduce the amount of joystick movement needed to reach across the screen.",
-    "Use two large Jelly Bean switches to control a selected physical device wirelessly.",
-    "Make the mount reconfigurable so a caregiver can set up either the joystick or the switches for the activity."
+    "Use two large Jelly Bean switches as the child's input.",
+    "Let a caregiver select which adapted device receives the commands.",
+    "Send commands wirelessly from the switch controller to the selected device.",
+    "Fit and power a receiver inside each adapted device and connect it to the device’s controls."
   ],
-  "initialAssessment": "The I-13 already provided speech synthesis. The engineering task was to make the pointer easier to operate, not replace the communication system. The child’s limited joystick range made cursor travel an important constraint. For toys and appliances, the inputs only had to send switch commands, so I treated physical-device control as a separate system.",
+  "initialAssessment": "I separated the system into two parts: a controller that read the switches and a receiver inside each toy or appliance. That meant the controls within reach of the child could stay the same while the electronics inside each device handled what was different.",
   "processFlow": [
     {
       "type": "step",
-      "title": "Prototype a reconfigurable mount",
-      "body": "I designed a wheelchair-mounted setup that could be configured for joystick or switch use. The original mount used 3D-printed PLA, and the switch controller sat in the mount. The gallery shows a mounting concept and examples of the printed hardware (Figs. 01–03)."
-    },
-    {
-      "type": "decision",
-      "title": "Which activity are the controls for?",
-      "body": "The setup differed depending on whether the child needed to use the speech device or control a physical object.",
-      "branches": [
-        { "label": "Screen access", "destination": "Integrate the joystick with the I-13" },
-        { "label": "Physical devices", "destination": "Build a wireless switch controller" }
-      ]
+      "title": "Separate the switch input from the device",
+      "body": "Two Jelly Bean switches connected to the controller on the wheelchair. A caregiver selected the device, so the child could use the same switches for different activities."
     },
     {
       "type": "step",
-      "title": "Integrate the joystick with the I-13",
-      "body": "With the I-13 in front of the child, the wheelchair-mounted joystick controlled the on-screen pointer. The I-13 continued to handle speech synthesis."
+      "title": "Build the wireless control boards",
+      "body": "I developed the control electronics around ESP32 microcontrollers and programmed the switch controller to send commands to the receivers. Fig. 01 shows bare boards from development; Fig. 02 shows the electronics on the bench."
     },
     {
       "type": "step",
-      "title": "Wrap the cursor at the screen edges",
-      "body": "I added cursor wrap-around so the pointer could reappear at the opposite edge. For a target near that edge, the child could take the shorter route instead of moving the pointer all the way across the screen.",
-      "next": "Identify the mount as the next design problem"
+      "title": "Adapt toys and kitchen appliances",
+      "body": "I fitted receiving ESP32 modules into a remote-control car, a storytelling toy, a bubble machine, a blender, and a stand mixer. Each adaptation needed electrical and power connections inside the device. Fig. 03 shows the connectors inside a plush toy."
     },
     {
       "type": "step",
-      "title": "Build a wireless switch controller",
-      "body": "In switch mode, the caregiver set the I-13 aside and connected two large Jelly Bean switches to an ESP32 microcontroller housed in the mount. The caregiver selected the device, and a switch press sent a wireless command."
-    },
-    {
-      "type": "step",
-      "title": "Adapt toys and appliances",
-      "body": "I installed and programmed receiving microcontrollers in a remote-control car, a storytelling toy, a bubble machine, a blender, and a stand mixer. Each receiver needed its own power and electrical connections inside the device. Fig. 04 shows electronics on the bench."
-    },
-    {
-      "type": "step",
-      "title": "Identify the mount as the next design problem",
-      "body": "The capstone established both control modes, but the original joystick and switch mount did not perform as expected. The mounting hardware needed another design pass before it could serve as a more durable, usable interface."
+      "title": "Test the wireless link at 15 meters",
+      "body": "I tested communication between the ESP32 modules at a distance of 15 meters. No signals were lost during that test."
     }
   ],
-  "outcome": "The capstone produced two ways to interact: joystick access to the I-13 with cursor wrap-around, and a wireless switch system that could operate five adapted devices. The original mount was not satisfactory. Improving that physical interface became the focus of the internship redesign.",
+  "outcome": "The two switches could operate five adapted devices. In testing, the ESP32 modules communicated from 15 meters apart without losing any signals. Part II follows the design of the wheelchair mount that held the switch controls and also supported the joystick for communication.",
   "relatedProject": {
     "slug": "wheelchair-mounted-controls-part-2",
-    "label": "Continue to Part II: the mount redesign"
+    "label": "Continue to Part II: the wheelchair mount"
   },
   "gallery": [
     {
       "figure": "01",
-      "path": "wheelchair-mounted-controls-part-1/joystick-mount-cad.png",
-      "alt": "CAD model showing a joystick beside a hinged mounting plate",
-      "caption": "Early joystick mounting concept",
-      "backText": "This CAD view shows one way to position the joystick beside the mounting bar. It records a design concept, not the finished assembly.",
-      "kind": "cad"
+      "path": "wheelchair-mounted-controls-part-1/originals/unpopulated-wireless-input-boards.jpg",
+      "alt": "Green printed circuit boards with marked switch connections and no components installed",
+      "caption": "Bare wireless-input boards",
+      "backText": "These boards show how the switch inputs and other connections were laid out during development, before components were fitted.",
+      "kind": "photo"
     },
     {
       "figure": "02",
-      "path": "wheelchair-mounted-controls-part-1/joystick-on-printed-mount.jpg",
-      "alt": "Blue ball-handled joystick on a rounded, two-tone printed mount",
-      "caption": "Joystick on the original printed mount",
-      "backText": "This was the physical input for the I-13. The joystick moved the pointer; speech was still generated by the I-13 itself.",
-      "kind": "photo"
-    },
-    {
-      "figure": "03",
-      "path": "wheelchair-mounted-controls-part-1/printed-switch-mount.jpg",
-      "alt": "Printed housing with a yellow switch in one recess and the other recess empty",
-      "caption": "Printed housing for the large switches",
-      "backText": "One switch is fitted here. In use, two external switch inputs went to the wireless controller instead of moving the pointer on the I-13.",
-      "kind": "photo"
-    },
-    {
-      "figure": "04",
       "path": "wheelchair-mounted-controls-part-1/wireless-board-bench-setup.jpg",
       "alt": "Control board on a workbench with test probes connected",
       "caption": "Control electronics on the bench",
       "backText": "This bench setup shows the electronics apart from the mount and the devices they controlled, with the board and its connections accessible.",
+      "kind": "photo"
+    },
+    {
+      "figure": "03",
+      "path": "wheelchair-mounted-controls-part-1/originals/plush-toy-connectors-detail.jpg",
+      "alt": "Two small white electrical connectors inside a plush toy",
+      "caption": "Connectors inside a plush toy",
+      "backText": "Each device had different internal wiring. Adapting a toy meant identifying where the wireless receiver could connect to its existing electronics.",
       "kind": "photo"
     }
   ]
