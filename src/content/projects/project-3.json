@@ -1,110 +1,131 @@
 {
   "_comments": {
-    "order": "Controls project-card order on the Projects page; lower numbers appear first.",
-    "slug": "Stable URL segment for this case study; changing it changes the project's URL.",
-    "title": "Project heading shown on the card and case-study page.",
-    "summary": "Short project description shown on cards and used as the case-study page description.",
-    "category": "Project type shown above the title.",
-    "year": "Project year shown with the category.",
-    "role": "Your role on the project.",
-    "duration": "How long the project took.",
-    "context": "Course, internship, organisation, or other project context.",
-    "tools": "Software, methods, and materials used.",
-    "images": "Image paths are relative to src/assets. Use just the filename for root files, or include a subfolder such as Extras/drawing.jpg. Gallery entries without a path render as labelled placeholders.",
-    "metrics": "Short results and measurements displayed beneath the cover image.",
-    "problem": "Problem definition paragraph.",
-    "requirements": "User and engineering requirements, listed in display order.",
-    "initialAssessment": "Initial assessment or engineering approach summary.",
-    "humanStory": "The human story shown before the numbered engineering sections; abstract stays visible and detail expands on request.",
-    "processFlow": "Ordered design and fabrication nodes. IDs are generated automatically from titles. Use a title, generated ID, or 1-based position to reference destinations; omitted step next follows the next node.",
-    "outcome": "Project result and impact.",
-    "gallery": "Add, remove, or reorder figure objects here. Each figure has an editable number, image path, alt description, caption, contextual back text, and kind."
+    "slug": "Stable case-study URL segment.",
+    "relatedProject": "Link alongside the outcome. Use the other case study’s slug and an action label.",
+    "processFlow": "A step follows the next node unless next is set. Use node titles or generated IDs for destinations. Decision branches are ordered left, bottom, right.",
+    "gallery": "Use paths relative to src/assets. If a figure has no path, the page displays a labelled placeholder.",
+    "pendingOwnerInput": "Fill in duration for this redesign if known. Add documented failure or fit observations, fabrication methods, and validation or caregiver feedback when available. Leave metrics empty unless there is a useful verified figure."
   },
   "order": 3,
-  "slug": "portable-folding-ramp",
-  "title": "Lightweight Portable Folding Ramp",
-  "summary": "A two-section aluminium ramp that folds to briefcase size and gives wheelchair users step-free access to buildings with one or two steps.",
-  "category": "Accessibility Solution",
-  "year": "2024",
-  "role": "Structural design & field testing",
-  "duration": "8 weeks",
-  "context": "University design project with local accessibility association",
-  "tools": ["SolidWorks", "Hand calculations", "Sheet metal design", "Anti-slip coatings"],
+  "slug": "wheelchair-mounted-controls-part-2",
+  "title": "Wheelchair-Mounted Controls for Communication and Play — Part II",
+  "summary": "During my internship, I continued the capstone work from Part I and replaced the original mount with a reversible aluminum-and-wood assembly for the same two control modes.",
+  "category": "Internship Redesign",
+  "year": "2026",
+  "role": "Assistive technologies engineering intern",
+  "duration": "",
+  "context": "Penn State Speech, Language, and Hearing Clinic",
+  "tools": [
+    "Aluminum",
+    "Wood",
+    "Joystick",
+    "Jelly Bean switches",
+    "ESP32"
+  ],
   "cover": {
-    "path": "project-folding-ramp.jpg",
-    "alt": "Folding aluminium ramp deployed over concrete steps at a building entrance"
+    "path": "wheelchair-mounted-controls-part-2/aluminum-mount-on-armrest.jpg",
+    "alt": "Redesigned aluminum control plate fitted to a padded wheelchair armrest with no controls installed"
   },
-  "metrics": [
-    { "value": "9.4 kg", "label": "Total mass" },
-    { "value": "300 kg", "label": "Proof load" },
-    { "value": "1:6", "label": "Max. gradient" }
-  ],
-  "problem": "Many small shops and older buildings have one or two entrance steps but no space or budget for a permanent ramp. Existing portable ramps were heavy and hard for staff to deploy.",
-  "requirements": [
-    "Mass under 10 kg so one person can carry and deploy it",
-    "Support a powered wheelchair and user up to 250 kg",
-    "Slip-resistant in wet conditions",
-    "Fold to fit behind a shop counter"
-  ],
-  "initialAssessment": "I sized extruded side rails using beam theory, then verified with FEA. A continuous hinge and interlocking channel let the two halves self-align when unfolded.",
+  "metrics": [],
   "humanStory": {
-    "abstract": "A single entrance step can keep a wheelchair user from entering a small shop, even when the people inside are ready to help.",
-    "detail": "Permanent access work is not always possible in a compact, older building. A ramp that staff can carry and deploy offers another option, but only if it is light enough to handle, stable under a powered chair and small enough to store behind the counter."
+    "abstract": "The original project gave the child two ways to interact. The next challenge was making it more practical to switch between those controls on the wheelchair.",
+    "detail": "The mount had to serve two distinct activities. For communication and computer access, the child used a joystick with the speech-generating device. For play and other activities, the child used two large switches to send wireless commands to a device selected by a caregiver.\n\nAs an intern working directly with speech-language pathologists, I focused on the part the child and caregiver had to handle: the mount. The goal was to keep both ways of interacting and improve how the hardware was supported and changed over."
   },
+  "problem": "The joystick and switch mount from the capstone did not perform as expected. The physical mounting solution needed redesign even though both control modes were still needed. The new mount had to accommodate the joystick on one side and the switches and their electronics on the other.",
+  "requirements": [
+    "Retain joystick access to the existing speech-generating device and switch access to the wireless devices.",
+    "Use one reversible wheelchair mount that can present either set of controls.",
+    "House the two switches and their ESP32 controller together on the switch side.",
+    "Improve durability and usability compared with the original 3D-printed mounting solution."
+  ],
+  "initialAssessment": "I treated the mount as the part to change, rather than starting over on the controls. Both modes needed a place on the wheelchair, but only one set of controls needed to face the child at a time. That distinction made it possible to give each interface its own side of a single mount.",
   "processFlow": [
     {
       "type": "step",
-      "title": "Load case definition",
-      "body": "Defined worst-case loads from powered-chair data including dynamic factors for wheel impact."
+      "title": "Revisit the original mount",
+      "body": "I carried forward the capstone’s joystick and switch systems but reconsidered the 3D-printed PLA mounting hardware. The original mount was not satisfactory for the two arrangements it had to support."
     },
     {
       "type": "step",
-      "title": "Section optimisation",
-      "body": "Compared four rail profiles for stiffness-to-mass and selected a ribbed channel."
+      "title": "Model the reversible layout",
+      "body": "I laid out the joystick on one face and the two large switches and their ESP32 on the opposite face. Fig. 01 shows how the two orientations share the same assembly."
     },
     {
       "type": "step",
-      "title": "Field testing",
-      "body": "Deployed the prototype at three local businesses and collected feedback from users and staff."
+      "title": "Replace PLA with aluminum and wood",
+      "body": "I built the revised mount using an aluminum plate and a wooden housing for the switch electronics. The plate can be seen in both orientations on the armrest (Figs. 02–03). Figs. 04–05 show the wooden housing from outside and with its electronics fitted."
     },
     {
       "type": "decision",
-      "title": "Does the ramp meet the load and access requirements?",
-      "body": "Review proof-load performance and field feedback before preparing the final build.",
+      "title": "Which face should be presented?",
+      "body": "In the revised layout, the same assembly is turned to present the controls needed for the activity.",
       "branches": [
-        { "label": "No — revise", "destination": "Section optimisation" },
-        { "label": "Yes", "destination": "Fabrication" }
+        { "label": "Joystick face", "destination": "Present the joystick" },
+        { "label": "Switch face", "destination": "Present the two switches" }
       ]
     },
     {
       "type": "step",
-      "title": "Fabrication",
-      "body": "Rails were cut from extruded 6063 aluminium and TIG-welded to a 2 mm deck; a grit-based anti-slip coating was applied and tested with a pendulum friction tester."
+      "title": "Present the joystick",
+      "body": "With the joystick face up, the child uses it to move the pointer on the I-13 for communication and computer access.",
+      "next": "Bring both modes into one assembly"
+    },
+    {
+      "type": "step",
+      "title": "Present the two switches",
+      "body": "Turned the other way, the mount presents the two large switches. Their ESP32 sits on the same side so the mount carries the input and wireless controller together."
+    },
+    {
+      "type": "step",
+      "title": "Bring both modes into one assembly",
+      "body": "The redesign keeps the two controls separate in use while combining their mechanical support in one reversible mount."
     }
   ],
-  "outcome": "The prototype passed a 300 kg proof load with no permanent deformation. The association is using the drawings to source a small production batch.",
+  "outcome": "I replaced the 3D-printed mount with an aluminum-and-wood assembly that puts the joystick on one side and the switches and controller on the other. The redesign retained both functions from the capstone and addressed changeover at the mount: instead of designing a new control system, I made the same assembly serve both configurations.",
+  "relatedProject": {
+    "slug": "wheelchair-mounted-controls-part-1",
+    "label": "Read Part I: the original capstone design"
+  },
   "gallery": [
     {
       "figure": "01",
-      "path": "project-folding-ramp.jpg",
-      "alt": "Ramp deployed at a building entrance",
-      "caption": "Field test at a local business",
-      "backText": "The prototype was deployed at three local businesses to gather feedback from wheelchair users and staff.",
-      "kind": "photo"
-    },
-    {
-      "figure": "02",
-      "alt": "Ramp CAD drawing placeholder",
-      "caption": "General arrangement drawing",
-      "backText": "The drawing will show the two ramp sections, hinge and folded storage envelope.",
+      "path": "wheelchair-mounted-controls-part-2/reversible-mount-joystick-and-switch-cad.jpg",
+      "alt": "Annotated CAD views with the joystick up in one orientation and the large switches up in the other",
+      "caption": "Two orientations in CAD",
+      "backText": "The CAD views show the joystick upright and the switch side turned up. Each activity gets its own face of the same assembly.",
       "kind": "cad"
     },
     {
+      "figure": "02",
+      "path": "wheelchair-mounted-controls-part-2/aluminum-mount-on-armrest.jpg",
+      "alt": "Side view of the aluminum control plate attached to a padded armrest",
+      "caption": "Aluminum mount on the armrest",
+      "backText": "With the controls removed, the point where the control plate attaches to the armrest is easy to see.",
+      "kind": "photo"
+    },
+    {
       "figure": "03",
-      "alt": "Load test placeholder",
-      "caption": "Proof-load test set-up",
-      "backText": "The prototype passed a 300 kg proof load without permanent deformation.",
-      "kind": "test"
+      "path": "wheelchair-mounted-controls-part-2/aluminum-mount-reversed-on-armrest.jpg",
+      "alt": "Aluminum control plate flipped into the opposite orientation on the armrest",
+      "caption": "Control plate in the reverse orientation",
+      "backText": "The mount flips to put the other face up, so the same assembly can present the joystick or the switches.",
+      "kind": "photo"
+    },
+    {
+      "figure": "04",
+      "path": "wheelchair-mounted-controls-part-2/wooden-switch-housing-exterior.jpg",
+      "alt": "Rounded wooden housing with two port openings along one edge",
+      "caption": "Wooden switch housing",
+      "backText": "The housing carries the wireless electronics on the switch side of the mount. Two openings give access to the external switch connections.",
+      "kind": "photo"
+    },
+    {
+      "figure": "05",
+      "path": "wheelchair-mounted-controls-part-2/wooden-switch-housing-with-circuit-board.jpg",
+      "alt": "Inside the wooden housing, a circuit board is fitted beside a recessed pocket",
+      "caption": "Circuit board inside the housing",
+      "backText": "The interior view shows the space for the circuit board and power supply beneath the switch surface.",
+      "kind": "photo"
     }
   ]
 }

@@ -98,12 +98,14 @@ function ProjectPage() {
               { k: projectsContent.detail.metadataLabels.duration, v: project.duration },
               { k: projectsContent.detail.metadataLabels.context, v: project.context },
               { k: projectsContent.detail.metadataLabels.tools, v: project.tools.join(", ") },
-            ].map((d) => (
-              <div key={d.k}>
-                <dt className="eyebrow text-muted-foreground">{d.k}</dt>
-                <dd className="mt-2 text-sm leading-relaxed">{d.v}</dd>
-              </div>
-            ))}
+            ]
+              .filter(({ v }) => v)
+              .map((d) => (
+                <div key={d.k}>
+                  <dt className="eyebrow text-muted-foreground">{d.k}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed">{d.v}</dd>
+                </div>
+              ))}
           </dl>
         </div>
       </header>
@@ -120,18 +122,20 @@ function ProjectPage() {
             />
           </figure>
 
-          <dl className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-md border bg-border">
-            {project.metrics.map((m) => (
-              <div key={m.label} className="flex flex-col-reverse gap-1 bg-card p-5 md:p-8">
-                <dt className="eyebrow text-[0.62rem] text-muted-foreground md:text-xs">
-                  {m.label}
-                </dt>
-                <dd className="font-display text-2xl font-semibold text-primary md:text-4xl">
-                  {m.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          {project.metrics.length > 0 && (
+            <dl className="mt-12 grid grid-cols-3 gap-px overflow-hidden rounded-md border bg-border">
+              {project.metrics.map((m) => (
+                <div key={m.label} className="flex flex-col-reverse gap-1 bg-card p-5 md:p-8">
+                  <dt className="eyebrow text-[0.62rem] text-muted-foreground md:text-xs">
+                    {m.label}
+                  </dt>
+                  <dd className="font-display text-2xl font-semibold text-primary md:text-4xl">
+                    {m.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <div className="mt-12">
             <HumanStory
@@ -175,6 +179,15 @@ function ProjectPage() {
               title={projectsContent.detail.sections.outcome.title}
             >
               <p>{project.outcome}</p>
+              {project.relatedProject && (
+                <Link
+                  to="/projects/$slug"
+                  params={{ slug: project.relatedProject.slug }}
+                  className="mt-4 inline-block font-semibold text-primary underline underline-offset-4"
+                >
+                  {project.relatedProject.label}
+                </Link>
+              )}
             </Block>
           </div>
 

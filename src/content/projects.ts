@@ -53,6 +53,7 @@ type ProjectData = {
   humanStory: { abstract: string; detail: string };
   processFlow: ProcessNode[];
   outcome: string;
+  relatedProject?: { slug: string; label: string };
   gallery: ProjectGalleryItem[];
 };
 
@@ -67,11 +68,22 @@ const projectFiles = import.meta.glob<ProjectData>("./projects/*.json", {
   import: "default",
 });
 
+const projectSlugs = new Set(Object.values(projectFiles).map(({ slug }) => slug));
+
 export const projects: Project[] = Object.values(projectFiles)
   .sort((a, b) => a.order - b.order)
   .map((project) => {
     const processFlow = prepareProcessNodes(project.processFlow, project.title);
     getProcessConnections(processFlow, project.title);
+    const related = project.relatedProject;
+    if (
+      related &&
+      (related.slug === project.slug || !projectSlugs.has(related.slug) || !related.label.trim())
+    ) {
+      throw new Error(
+        `${project.title}: relatedProject needs a label and the slug of another project.`,
+      );
+    }
 
     return {
       ...project,

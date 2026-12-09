@@ -1,110 +1,127 @@
 {
   "_comments": {
-    "order": "Controls project-card order on the Projects page; lower numbers appear first.",
-    "slug": "Stable URL segment for this case study; changing it changes the project's URL.",
-    "title": "Project heading shown on the card and case-study page.",
-    "summary": "Short project description shown on cards and used as the case-study page description.",
-    "category": "Project type shown above the title.",
-    "year": "Project year shown with the category.",
-    "role": "Your role on the project.",
-    "duration": "How long the project took.",
-    "context": "Course, internship, organisation, or other project context.",
-    "tools": "Software, methods, and materials used.",
-    "images": "Image paths are relative to src/assets. Use just the filename for root files, or include a subfolder such as Extras/drawing.jpg. Gallery entries without a path render as labelled placeholders.",
-    "metrics": "Short results and measurements displayed beneath the cover image.",
-    "problem": "Problem definition paragraph.",
-    "requirements": "User and engineering requirements, listed in display order.",
-    "initialAssessment": "Initial assessment or engineering approach summary.",
-    "humanStory": "The human story shown before the numbered engineering sections; abstract stays visible and detail expands on request.",
-    "processFlow": "Ordered design and fabrication nodes. IDs are generated automatically from titles. Use a title, generated ID, or 1-based position to reference destinations; omitted step next follows the next node.",
-    "outcome": "Project result and impact.",
-    "gallery": "Add, remove, or reorder figure objects here. Each figure has an editable number, image path, alt description, caption, contextual back text, and kind."
+    "slug": "Stable case-study URL segment.",
+    "relatedProject": "Link alongside the outcome. Use the other case study’s slug and an action label.",
+    "processFlow": "A step follows the next node unless next is set. Use node titles or generated IDs for destinations. Decision branches are ordered left, bottom, right.",
+    "gallery": "Use paths relative to src/assets. If a figure has no path, the page displays a labelled placeholder.",
+    "pendingOwnerInput": "Add specific capstone testing, observed results, or clinician feedback if documented. Confirm the original mount’s exact limitation here if it can be shared."
   },
   "order": 2,
-  "slug": "adaptive-grip-system",
-  "title": "Adaptive Utensil & Hand-Grip System",
-  "summary": "A family of 3D-printed, user-fitted grips that help people with limited hand function hold utensils, pens and everyday tools.",
-  "category": "Custom Assistive Device",
-  "year": "2024",
-  "role": "Product design, prototyping & user testing",
-  "duration": "10 weeks",
-  "context": "University internship — Occupational Therapy Partner Program",
-  "tools": ["Fusion 360", "FDM 3D printing", "TPU & PLA", "3D scanning"],
+  "slug": "wheelchair-mounted-controls-part-1",
+  "title": "Wheelchair-Mounted Controls for Communication and Play — Part I",
+  "summary": "For my capstone, I integrated joystick access to a speech-generating device and built wireless switch controls for toys and household appliances.",
+  "category": "Engineering Capstone",
+  "year": "2025",
+  "role": "Assistive technology engineering student",
+  "duration": "15 weeks",
+  "context": "Penn State Speech, Language, and Hearing Clinic",
+  "tools": [
+    "3D-printing",
+    "Tobii Dynavox I-13",
+    "Jelly Bean switches",
+    "ESP32",
+    "3D printing"
+  ],
   "cover": {
-    "path": "project-adaptive-grip.jpg",
-    "alt": "Flat lay of teal and white 3D-printed adaptive grips with calipers and sketches"
+    "path": "wheelchair-mounted-controls-part-1/joystick-on-printed-mount.jpg",
+    "alt": "White joystick with a blue ball handle fitted to the original 3D-printed mount"
   },
   "metrics": [
-    { "value": "11", "label": "Iterations tested" },
-    { "value": "6", "label": "Users fitted" },
-    { "value": "€4", "label": "Material cost per grip" }
+    { "value": "2", "label": "Control modes" },
+    { "value": "2", "label": "Large switches" },
+    { "value": "5", "label": "Devices adapted" }
   ],
-  "problem": "Off-the-shelf foam grips wear out quickly and rarely fit hands affected by arthritis, cerebral palsy or spinal cord injury, forcing therapists to improvise with tape and putty.",
-  "requirements": [
-    "Fit a range of hand sizes and grip patterns from a single parametric model",
-    "Be dishwasher-safe and printable in under two hours",
-    "Accept standard cutlery handles from 8 to 14 mm wide",
-    "Allow a therapist to adjust fit without CAD experience"
-  ],
-  "initialAssessment": "I built a parametric Fusion 360 model driven by five hand measurements, so a therapist enters values and exports a printable file. Soft TPU zones were added where users reported pressure points.",
   "humanStory": {
-    "abstract": "When an everyday grip does not fit, a simple task like holding a utensil or pen can take extra effort and make existing aids hard to use.",
-    "detail": "Therapists often have to adapt off-the-shelf grips by hand, but each person holds tools differently. The project makes that fitting process more personal: a small set of measurements shapes a grip around the user's hand and the task they want to do."
+    "abstract": "A child who used a wheelchair needed ways to operate a communication device and take an active part in play. The controls had to work within the movements available to the child.",
+    "detail": "For the child, moving a cursor on a screen and making a toy respond were different ways to take part. A joystick could provide access to the speech device, but moving that joystick far enough in some directions was difficult. Large switches offered a separate way to interact with objects such as a toy car or a bubble machine.\n\nThe project gave those two activities their own controls. The joystick moved the pointer for communication and computer access; the switches sent commands to a selected toy or appliance."
   },
+  "problem": "The child needed a way to control the pointer on a Tobii Dynavox I-13 speech-generating device without relying on joystick movements beyond a comfortable range. Play and other activities posed a separate challenge: the child needed a way to activate physical devices without using their built-in controls.",
+  "requirements": [
+    "Use a wheelchair-mounted joystick to move the on-screen pointer while retaining the I-13’s speech synthesis.",
+    "Reduce the amount of joystick movement needed to reach across the screen.",
+    "Use two large Jelly Bean switches to control a selected physical device wirelessly.",
+    "Make the mount reconfigurable so a caregiver can set up either the joystick or the switches for the activity."
+  ],
+  "initialAssessment": "The I-13 already provided speech synthesis. The engineering task was to make the pointer easier to operate, not replace the communication system. The child’s limited joystick range made cursor travel an important constraint. For toys and appliances, the inputs only had to send switch commands, so I treated physical-device control as a separate system.",
   "processFlow": [
     {
       "type": "step",
-      "title": "Observation",
-      "body": "Shadowed therapy sessions to record grip types and failure points of existing aids."
-    },
-    {
-      "type": "step",
-      "title": "Parametric modelling",
-      "body": "Created a configurable model with user-parameter tables for diameter, angle and strap position."
-    },
-    {
-      "type": "step",
-      "title": "Rapid iteration",
-      "body": "Printed and tested 11 iterations with six users, refining wall thickness and strap geometry."
+      "title": "Prototype a reconfigurable mount",
+      "body": "I designed a wheelchair-mounted setup that could be configured for joystick or switch use. The original mount used 3D-printed PLA, and the switch controller sat in the mount. The gallery shows a mounting concept and examples of the printed hardware (Figs. 01–03)."
     },
     {
       "type": "decision",
-      "title": "Does the grip fit the task?",
-      "body": "",
+      "title": "Which activity are the controls for?",
+      "body": "The setup differed depending on whether the child needed to use the speech device or control a physical object.",
       "branches": [
-        { "label": "No — refine", "destination": "Parametric modelling" },
-        { "label": "Yes", "destination": "Fabrication" }
+        { "label": "Screen access", "destination": "Integrate the joystick with the I-13" },
+        { "label": "Physical devices", "destination": "Build a wireless switch controller" }
       ]
     },
     {
       "type": "step",
-      "title": "Fabrication",
-      "body": "Printed on FDM machines in PLA for rigid cores and TPU 95A for contact surfaces, using a two-material print with a mechanical interlock instead of adhesive."
+      "title": "Integrate the joystick with the I-13",
+      "body": "With the I-13 in front of the child, the wheelchair-mounted joystick controlled the on-screen pointer. The I-13 continued to handle speech synthesis."
+    },
+    {
+      "type": "step",
+      "title": "Wrap the cursor at the screen edges",
+      "body": "I added cursor wrap-around so the pointer could reappear at the opposite edge. For a target near that edge, the child could take the shorter route instead of moving the pointer all the way across the screen.",
+      "next": "Identify the mount as the next design problem"
+    },
+    {
+      "type": "step",
+      "title": "Build a wireless switch controller",
+      "body": "In switch mode, the caregiver set the I-13 aside and connected two large Jelly Bean switches to an ESP32 microcontroller housed in the mount. The caregiver selected the device, and a switch press sent a wireless command."
+    },
+    {
+      "type": "step",
+      "title": "Adapt toys and appliances",
+      "body": "I installed and programmed receiving microcontrollers in a remote-control car, a storytelling toy, a bubble machine, a blender, and a stand mixer. Each receiver needed its own power and electrical connections inside the device. Fig. 04 shows electronics on the bench."
+    },
+    {
+      "type": "step",
+      "title": "Identify the mount as the next design problem",
+      "body": "The capstone established both control modes, but the original joystick and switch mount did not perform as expected. The mounting hardware needed another design pass before it could serve as a more durable, usable interface."
     }
   ],
-  "outcome": "The therapy team now prints personalised grips in-house. Average fitting time dropped from a full session to under 20 minutes.",
+  "outcome": "The capstone produced two ways to interact: joystick access to the I-13 with cursor wrap-around, and a wireless switch system that could operate five adapted devices. The original mount was not satisfactory. Improving that physical interface became the focus of the internship redesign.",
+  "relatedProject": {
+    "slug": "wheelchair-mounted-controls-part-2",
+    "label": "Continue to Part II: the mount redesign"
+  },
   "gallery": [
     {
       "figure": "01",
-      "path": "project-adaptive-grip.jpg",
-      "alt": "Prototype grips laid out on a cutting mat",
-      "caption": "Prototype family, iterations 4–9",
-      "backText": "Eleven printed iterations were tested with six users to tune fit, wall thickness and strap geometry.",
-      "kind": "photo"
-    },
-    {
-      "figure": "02",
-      "alt": "Parametric CAD model placeholder",
-      "caption": "Parametric model with user-parameter table",
-      "backText": "Five hand measurements drive the configurable model so a therapist can prepare a personalized file.",
+      "path": "wheelchair-mounted-controls-part-1/joystick-mount-cad.png",
+      "alt": "CAD model showing a joystick beside a hinged mounting plate",
+      "caption": "Early joystick mounting concept",
+      "backText": "This CAD view shows one way to position the joystick beside the mounting bar. It records a design concept, not the finished assembly.",
       "kind": "cad"
     },
     {
+      "figure": "02",
+      "path": "wheelchair-mounted-controls-part-1/joystick-on-printed-mount.jpg",
+      "alt": "Blue ball-handled joystick on a rounded, two-tone printed mount",
+      "caption": "Joystick on the original printed mount",
+      "backText": "This was the physical input for the I-13. The joystick moved the pointer; speech was still generated by the I-13 itself.",
+      "kind": "photo"
+    },
+    {
       "figure": "03",
-      "alt": "Hand sketch placeholder",
-      "caption": "Early grip-pattern sketches",
-      "backText": "Early sketches capture different ways a user might hold utensils, pens and everyday tools.",
-      "kind": "drawing"
+      "path": "wheelchair-mounted-controls-part-1/printed-switch-mount.jpg",
+      "alt": "Printed housing with a yellow switch in one recess and the other recess empty",
+      "caption": "Printed housing for the large switches",
+      "backText": "One switch is fitted here. In use, two external switch inputs went to the wireless controller instead of moving the pointer on the I-13.",
+      "kind": "photo"
+    },
+    {
+      "figure": "04",
+      "path": "wheelchair-mounted-controls-part-1/wireless-board-bench-setup.jpg",
+      "alt": "Control board on a workbench with test probes connected",
+      "caption": "Control electronics on the bench",
+      "backText": "This bench setup shows the electronics apart from the mount and the devices they controlled, with the board and its connections accessible.",
+      "kind": "photo"
     }
   ]
 }
