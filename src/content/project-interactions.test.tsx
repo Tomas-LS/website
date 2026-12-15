@@ -1,10 +1,14 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { Figure } from "@/components/site/Figure";
 import { HumanStory } from "@/components/site/HumanStory";
 import { ProcessFlow } from "@/components/site/ProcessFlow";
-import { getConnectorLabelPosition, getConnectorPath } from "@/components/site/process-flow-layout";
+import {
+  getConnectorLabelPosition,
+  getConnectorPath,
+  getSideBranchLayout,
+} from "@/components/site/process-flow-layout";
 import { formatTemplate } from "@/lib/format-template";
 import projectsContent from "./projects-page.json";
 import {
@@ -13,7 +17,7 @@ import {
   projects,
   resolveProcessDestination,
 } from "./projects";
-import type { GalleryItem, ProcessNode } from "./projects";
+import type { GalleryItem, ProcessConnection, ProcessNode } from "./projects";
 
 const processFixture: ProcessNode[] = [
   { type: "step", title: "Observe the task", body: "Record the user workflow." },
@@ -31,6 +35,92 @@ const processFixture: ProcessNode[] = [
 ];
 
 describe("project interaction content", () => {
+  it("separates overlapping side routes unless both their label and destination match", () => {
+    const nodes = Array.from({ length: 11 }, (_, i): ProcessNode => ({
+      id: `node-${i + 1}`,
+      type: "step",
+      title: `Node ${i + 1}`,
+      body: "",
+    }));
+    const branch = (source: number, destination: number, label: string): ProcessConnection => ({
+      source: `node-${source}`,
+      destination: `node-${destination}`,
+      kind: "branch",
+      branchIndex: 2,
+      label,
+    });
+    const shorter = branch(6, 5, "Retry");
+    const longer = branch(7, 2, "Retry");
+    const matching = branch(8, 2, "Retry");
+    const differentLabel = branch(9, 2, "Rebuild");
+    const disjoint = branch(11, 10, "Retry");
+    const left = { ...matching, branchIndex: 0 };
+    const { branches } = getSideBranchLayout(
+      [shorter, longer, matching, differentLabel, disjoint, left],
+      nodes,
+    );
+
+    expect(branches.get(shorter)).toEqual({ lane: 0, shared: false });
+    expect(branches.get(longer)).toEqual({ lane: 1, shared: true });
+    expect(branches.get(matching)).toEqual({ lane: 1, shared: true });
+    expect(branches.get(differentLabel)?.lane).toBe(2);
+    expect(branches.get(disjoint)?.lane).toBe(0);
+    expect(branches.get(left)?.shared).toBe(false);
+  });
+
+  it("shows a label beside each decision even when its right branch shares a route", () => {
+    const decision = (title: string): ProcessNode => ({
+      type: "decision",
+      title,
+      body: "",
+      branches: [
+        { label: "Start over", destination: "Start" },
+        { label: "Continue", destination: "Finish" },
+        { label: "Retry", destination: "Start" },
+      ],
+    });
+    const nodes = prepareProcessNodes([
+      { type: "step", title: "Start", body: "" },
+      decision("First decision"),
+      decision("Second decision"),
+      { type: "step", title: "Finish", body: "" },
+    ]);
+
+    render(<ProcessFlow number="04" title="Process" nodes={nodes} projectTitle="Example" />);
+
+    expect(screen.getAllByText("Retry", { selector: "[data-branch-label] tspan" })).toHaveLength(2);
+  });
+
+  it("preserves authored line breaks in SVG branch labels", () => {
+    const nodes = prepareProcessNodes([
+      { type: "step", title: "Start", body: "" },
+      {
+        type: "decision",
+        title: "Is it ready?",
+        body: "",
+        branches: [
+          { label: "Revise\nthen retry", destination: "Start" },
+          { label: "Ready\n\n[*to finish*](/projects/example)", destination: "Finish" },
+        ],
+      },
+      { type: "step", title: "Finish", body: "" },
+    ]);
+
+    const { container } = render(
+      <ProcessFlow number="04" title="Process" nodes={nodes} projectTitle="Example" />,
+    );
+    const labels = [...container.querySelectorAll("[data-branch-label]")];
+    expect(labels.map((label) => Array.from(label.children, (line) => line.textContent))).toEqual([
+      ["Revise", "then retry"],
+      ["Ready", "", "to finish"],
+    ]);
+    expect(screen.getByRole("link", { name: "to finish" })).toHaveAttribute(
+      "href",
+      `${import.meta.env.BASE_URL}projects/example`,
+    );
+    expect(labels[1]?.querySelector("a tspan")).toHaveAttribute("font-weight", "bold");
+  });
+
   it("configures story copy, process nodes, and gallery back text for every project", () => {
     expect(projects.length).toBeGreaterThan(0);
     const storyAbstracts = new Set(projects.map((project) => project.humanStory.abstract));
@@ -171,8 +261,14 @@ describe("project interaction content", () => {
           centerX: 200,
           centerY: 150,
         },
-        sourceIndex: decisionIndex,
-        destinationIndex: forwardDestinationIndex,
+        destinationPosition: {
+          top: 240,
+          bottom: 280,
+          left: 100,
+          right: 300,
+          centerX: 200,
+          centerY: 260,
+        },
       }),
     ).toEqual({ x: 208, y: 218, anchor: "start", rotate: 0 });
     expect(
@@ -187,8 +283,14 @@ describe("project interaction content", () => {
           centerX: 200,
           centerY: 150,
         },
-        sourceIndex: decisionIndex,
-        destinationIndex: backwardDestinationIndex,
+        destinationPosition: {
+          top: 0,
+          bottom: 40,
+          left: 100,
+          right: 300,
+          centerX: 200,
+          centerY: 20,
+        },
       }),
     ).toEqual({ x: 12, y: 138, anchor: "start", rotate: -90 });
 
@@ -285,11 +387,17 @@ describe("project interaction content", () => {
           centerX: 200,
           centerY: 150,
         },
-        sourceIndex: decisionIndex,
-        destinationIndex: forwardDestinationIndex,
+        destinationPosition: {
+          top: 240,
+          bottom: 280,
+          left: 100,
+          right: 320,
+          centerX: 210,
+          centerY: 260,
+        },
         lane: 2,
       }),
-    ).toEqual({ x: 348, y: 138, anchor: "middle", rotate: -90 });
+    ).toEqual({ x: 368, y: 138, anchor: "start", rotate: -90 });
 
     const duplicateFixture = prepareProcessNodes([
       { type: "step", title: "Testing", body: "First." },
@@ -389,10 +497,14 @@ describe("project interaction content", () => {
       }),
     );
     expect(
-      screen.getByText(forwardBranch!.label).closest("[data-connector-label]"),
+      screen
+        .getByText(forwardBranch!.label, { selector: "[data-branch-label] tspan" })
+        .closest("[data-connector-label]"),
     ).toHaveAttribute("data-connector-label", forwardBranch!.label);
     expect(
-      screen.getByText(backwardBranch!.label).closest("[data-connector-label]"),
+      screen
+        .getByText(backwardBranch!.label, { selector: "[data-branch-label] tspan" })
+        .closest("[data-connector-label]"),
     ).toHaveAttribute("data-connector-label", backwardBranch!.label);
   });
 
@@ -417,7 +529,12 @@ describe("project interaction content", () => {
   it("keeps only one process step expanded and allows it to collapse", () => {
     const labels = projectsContent.detail.interactionLabels.process;
     const nodes: ProcessNode[] = [
-      { id: "first", type: "step", title: "First step", body: "First explanation." },
+      {
+        id: "first",
+        type: "step",
+        title: "First step",
+        body: "First explanation. [Related project](/projects/example)",
+      },
       { id: "second", type: "step", title: "Second step", body: "Second explanation." },
     ];
     render(
@@ -442,6 +559,10 @@ describe("project interaction content", () => {
     expect(first.querySelector(".process-caret-control")).toHaveAttribute("data-enabled", "true");
     fireEvent.click(first);
     expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: "Related project" })).toHaveAttribute(
+      "href",
+      `${import.meta.env.BASE_URL}projects/example`,
+    );
     expect(
       screen.getByRole("button", {
         name: formatTemplate(labels.stepCollapseAccessibleLabel, {
@@ -458,6 +579,28 @@ describe("project interaction content", () => {
 
     fireEvent.click(second);
     expect(second).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps matching step titles in the capstone and redesign charts independent", () => {
+    const nodes = prepareProcessNodes([{ type: "step", title: "Check fit", body: "Check the mount." }]);
+    render(
+      <>
+        <ProcessFlow number="04" title="Design and fabrication process" nodes={nodes} projectTitle="Mount" />
+        <ProcessFlow
+          number="06"
+          title="Redesign and refabrication process"
+          nodes={nodes}
+          projectTitle="Mount"
+          scope="redesign"
+        />
+      </>,
+    );
+
+    const [capstone, redesign] = screen.getAllByRole("button", { name: /Expand step 01: Check fit/ });
+    expect(capstone?.getAttribute("aria-controls")).not.toBe(redesign?.getAttribute("aria-controls"));
+    fireEvent.click(redesign!);
+    expect(redesign).toHaveAttribute("aria-expanded", "true");
+    expect(capstone).toHaveAttribute("aria-expanded", "false");
   });
 
   it("expands and collapses the human story without replacing its abstract", () => {
@@ -585,6 +728,154 @@ describe("project interaction content", () => {
     );
   });
 
+  it("pages through a figure without flipping it or losing the selected page", () => {
+    const { container } = render(
+      <Figure
+        item={{
+          figure: "04",
+          alt: "Capstone mount views",
+          caption: "Capstone mount views",
+          backText: "CAD views of the original mount.",
+          kind: "cad",
+          pages: [
+            { src: "/lowered.png", alt: "Support lowered" },
+            { pathNotFound: true, alt: "Support raised" },
+            { src: "/joystick.png", alt: "Joystick on the support" },
+          ],
+        }}
+      />,
+    );
+    const next = () => screen.getByRole("button", { name: "Next image" });
+    const previous = () => screen.getByRole("button", { name: "Previous image" });
+    const dots = container.querySelector("[data-gallery-image-dots]")!;
+    const currentDot = () => [...dots.children].findIndex((dot) => dot.hasAttribute("data-current"));
+    const joystickPreview = container.querySelector('img[src="/joystick.png"]');
+
+    expect(screen.queryByRole("button", { name: "Previous image" })).toBeNull();
+    expect(joystickPreview).toHaveAttribute("loading", "eager");
+    expect(joystickPreview).toHaveAttribute("aria-hidden", "true");
+    expect(currentDot()).toBe(0);
+    fireEvent.click(next());
+    expect(screen.getByRole("img", { name: "Image path not found: Support raised" })).toBeVisible();
+    expect(currentDot()).toBe(1);
+    next().focus();
+    fireEvent.click(next());
+    expect(screen.queryByRole("button", { name: "Next image" })).toBeNull();
+    expect(previous()).toHaveFocus();
+    expect(currentDot()).toBe(2);
+    const image = screen.getByRole("img", { name: "Joystick on the support" });
+    expect(image).toBe(joystickPreview);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Show details/ }));
+    expect(screen.getByText("CAD views of the original mount.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Previous image" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /^Show image/ }));
+    expect(screen.getByRole("img", { name: "Joystick on the support" })).toBeVisible();
+    expect(currentDot()).toBe(2);
+    fireEvent.click(screen.getByRole("button", { name: "Go to image 1 of 3" }));
+    expect(screen.getByRole("img", { name: "Support lowered" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Go to image 1 of 3" })).toHaveAttribute("aria-current", "true");
+    expect(currentDot()).toBe(0);
+  });
+
+  it("uses the same carousel page inside and outside the fullscreen image viewer", () => {
+    const { container } = render(
+      <Figure
+        item={{
+          figure: "04",
+          alt: "Capstone mount",
+          caption: "Capstone mount",
+          backText: "CAD views of the original mount.",
+          kind: "cad",
+          pages: [
+            { src: "/first.png", alt: "First view" },
+            { pathNotFound: true, alt: "Second view" },
+            { src: "/third.png", alt: "Third view" },
+          ],
+        }}
+      />,
+    );
+    const dialog = container.querySelector("dialog")!;
+    const viewer = dialog.querySelector("div")!;
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperties(dialog, {
+      showModal: { value: () => { dialog.open = true; } },
+      close: { value: () => { dialog.open = false; } },
+    });
+    Object.defineProperty(viewer, "requestFullscreen", { value: requestFullscreen });
+    fireEvent.click(screen.getByRole("button", { name: /View image full screen/i }));
+    expect(dialog.open).toBe(true);
+    expect(requestFullscreen).toHaveBeenCalledOnce();
+
+    const fullscreen = within(dialog);
+    expect(fullscreen.getByRole("img", { name: "First view" })).toBeVisible();
+    expect(fullscreen.queryByRole("button", { name: "Previous image" })).toBeNull();
+    fireEvent.click(fullscreen.getByRole("button", { name: "Next image" }));
+    expect(fullscreen.getByRole("img", { name: "Image path not found: Second view" })).toBeVisible();
+    fireEvent.keyDown(viewer, { key: "ArrowRight" });
+    expect(fullscreen.getByRole("img", { name: "Third view" })).toBeVisible();
+    expect(fullscreen.queryByRole("button", { name: "Next image" })).toBeNull();
+    fireEvent.keyDown(viewer, { key: "ArrowLeft" });
+    expect(fullscreen.getByRole("img", { name: "Image path not found: Second view" })).toBeVisible();
+    fireEvent(viewer, new Event("fullscreenchange"));
+    expect(dialog.open).toBe(false);
+    expect(screen.getByRole("button", { name: "Go to image 2 of 3" })).toHaveAttribute("aria-current", "true");
+  });
+
+  it("keeps the current gallery image visible while the requested image decodes", async () => {
+    const { container } = render(
+      <Figure
+        item={{
+          figure: "04",
+          alt: "Capstone mount",
+          caption: "Capstone mount",
+          backText: "CAD views of the original mount.",
+          kind: "cad",
+          pages: [
+            { src: "/first.png", alt: "First view" },
+            { src: "/second.png", alt: "Second view" },
+          ],
+        }}
+      />,
+    );
+    let finishDecode!: () => void;
+    const deferred = new Promise<void>((resolve) => { finishDecode = resolve; });
+    const decode = vi.fn(() => deferred);
+    Object.defineProperty(container.querySelector('img[src="/second.png"]'), "decode", { value: decode });
+    fireEvent.click(screen.getByRole("button", { name: "Go to image 2 of 2" }));
+
+    expect(decode).toHaveBeenCalledOnce();
+    expect(screen.getByRole("img", { name: "First view" })).toBeVisible();
+    expect(screen.queryByRole("img", { name: "Second view" })).not.toBeInTheDocument();
+
+    await act(async () => finishDecode());
+    expect(screen.getByRole("img", { name: "Second view" })).toBeVisible();
+  });
+
+  it("keeps styled links in gallery copy separate from the card flip", () => {
+    const { container } = render(
+      <Figure
+        item={{
+          figure: "08",
+          alt: "Expo display",
+          caption: "Expo display",
+          backText: "See the [*___~companion project~___*](/projects/example).",
+          kind: "photo",
+        }}
+      />,
+    );
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Show details/ }));
+    const link = screen.getByRole("link", { name: "companion project" });
+    expect(link).toHaveAttribute("href", `${import.meta.env.BASE_URL}projects/example`);
+    const text = link.querySelector("strong u em s")!;
+    expect(text).toHaveTextContent("companion project");
+    link.addEventListener("click", (event) => event.preventDefault());
+    fireEvent.click(text);
+    expect(container.querySelector(".figure-flip")).toHaveAttribute("data-flipped", "true");
+  });
+
   it("keeps video playback separate from the gallery flip button", () => {
     const { container } = render(
       <Figure
@@ -651,7 +942,10 @@ describe("project interaction content", () => {
     }
   });
 
-  it("also flips gallery placeholders to their configured back text", () => {
+  it.each([
+    ["Image coming soon", {}],
+    ["Image path not found", { pathNotFound: true as const }],
+  ])("flips a gallery placeholder labelled %s to its configured back text", (message, state) => {
     render(
       <Figure
         item={{
@@ -660,13 +954,38 @@ describe("project interaction content", () => {
           caption: "Assembly drawing",
           backText: "The assembly drawing will be added later.",
           kind: "cad",
+          ...state,
         }}
       />,
     );
 
     const card = screen.getByRole("button", { name: /Show details for Fig\. 02/ });
-    expect(screen.getByRole("img", { name: "CAD drawing placeholder" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: `${message}: CAD drawing placeholder` })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /view image full screen/i })).toBeNull();
     fireEvent.click(card);
     expect(screen.getByText("The assembly drawing will be added later.")).toBeInTheDocument();
+  });
+
+  it.each(["photo", "video"] as const)("replaces a failed %s with a flippable status card", (kind) => {
+    const { container } = render(
+      <Figure
+        item={{
+          figure: "02",
+          src: "/unavailable",
+          alt: "Assembly detail",
+          caption: "Assembly detail",
+          backText: "The media shows the assembly.",
+          kind,
+        }}
+      />,
+    );
+    const media = container.querySelector(kind === "video" ? "video" : "img")!;
+    if (kind === "video") fireEvent.play(media);
+    fireEvent.error(media);
+    const label = kind === "video" ? "Video could not load" : "Image could not load";
+    expect(screen.getByRole("img", { name: `${label}: Assembly detail` })).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Play video|View image full screen/i })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Show details for Fig\. 02/ }));
+    expect(screen.getByText("The media shows the assembly.")).toBeInTheDocument();
   });
 });

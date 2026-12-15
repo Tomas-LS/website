@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Linkedin, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
+import { plainInlineText } from "@/lib/inline-text";
+import { renderInlineCopy } from "@/components/site/inline-copy";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,7 +18,7 @@ type ContactDetail = { icon: LucideIcon; label: string; value: string; href?: st
 function getContactDetail(key: string, label: string): ContactDetail {
   switch (key) {
     case "email":
-      return { icon: Mail, label, value: site.email, href: `mailto:${site.email}` };
+      return { icon: Mail, label, value: site.email, href: `mailto:${plainInlineText(site.email)}` };
     case "phone":
       return site.phone
         ? {
@@ -36,22 +38,20 @@ function getContactDetail(key: string, label: string): ContactDetail {
 }
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: contactContent.meta.title.replace("{name}", site.name) },
-      {
-        name: "description",
-        content: contactContent.meta.description.replace("{name}", site.name),
-      },
-      { property: "og:title", content: contactContent.meta.title.replace("{name}", site.name) },
-      {
-        property: "og:description",
-        content: contactContent.meta.description.replace("{name}", site.name),
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const title = plainInlineText(contactContent.meta.title.replace("{name}", site.name));
+    const description = plainInlineText(contactContent.meta.description.replace("{name}", site.name));
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: ContactPage,
 });
 
@@ -77,7 +77,7 @@ function ContactPage() {
     }
     setErrors({});
     setSent(true);
-    window.location.href = buildMailto(site.email, result.data);
+    window.location.href = buildMailto(plainInlineText(site.email), result.data);
   }
 
   return (
@@ -92,12 +92,17 @@ function ContactPage() {
           <div className="space-y-4">
             {contactContent.details.map((content) => {
               const c = getContactDetail(content.key, content.label);
+              const copyOptions = { links: !c.href };
               const inner = (
                 <>
                   <c.icon className="size-5 text-accent" aria-hidden />
                   <span>
-                    <span className="eyebrow block text-muted-foreground">{c.label}</span>
-                    <span className="mt-1 block font-medium break-all">{c.value}</span>
+                    <span className="eyebrow block text-muted-foreground">
+                      {renderInlineCopy(c.label, copyOptions)}
+                    </span>
+                    <span className="mt-1 block font-medium break-all">
+                      {renderInlineCopy(c.value, copyOptions)}
+                    </span>
                   </span>
                 </>
               );
@@ -127,9 +132,9 @@ function ContactPage() {
             aria-labelledby="form-heading"
           >
             <h2 id="form-heading" className="text-2xl font-semibold">
-              {contactContent.form.title}
+              {renderInlineCopy(contactContent.form.title)}
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">{contactContent.form.description}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{renderInlineCopy(contactContent.form.description)}</p>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               <Field id="name" label={contactContent.form.fields.name.label} error={errors.name}>
                 <Input
@@ -183,10 +188,10 @@ function ContactPage() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Button type="submit" size="lg">
-                {contactContent.form.submitButton}
+                {renderInlineCopy(contactContent.form.submitButton, { links: false })}
               </Button>
               <p role="status" className="text-sm text-accent">
-                {sent ? contactContent.form.openingEmailStatus : ""}
+                {renderInlineCopy(sent ? contactContent.form.openingEmailStatus : "")}
               </p>
             </div>
           </form>
@@ -212,12 +217,12 @@ function Field({
   return (
     <div className={className}>
       <Label htmlFor={id} className="mb-2 block">
-        {label}
+        {renderInlineCopy(label, { links: false })}
       </Label>
       {children}
       {error && (
         <p id={`${id}-error`} className="mt-1.5 text-sm text-destructive">
-          {error}
+          {renderInlineCopy(error)}
         </p>
       )}
     </div>

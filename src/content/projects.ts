@@ -1,4 +1,6 @@
-import { resolveContentImage } from "./image-paths";
+import { plainInlineText } from "@/lib/inline-text";
+import { galleryMediaPath } from "./asset-path";
+import { findContentImage, resolveContentImage } from "./image-paths";
 
 type GalleryKind = "photo" | "cad" | "drawing" | "test" | "video";
 
@@ -7,10 +9,13 @@ type ProjectImage = {
   alt: string;
 };
 
+type GalleryPath = string | null | { path: string; alt?: string };
+
 type ProjectGalleryItem = {
   figure: string;
-  path?: string;
-  alt: string;
+  phase?: "capstone" | "redesign";
+  path?: string | null | GalleryPath[];
+  alt: string | string[];
   caption: string;
   backText: string;
   kind: GalleryKind;
@@ -34,7 +39,15 @@ export type ProcessDecisionNode = {
 
 export type ProcessNode = ProcessStepNode | ProcessDecisionNode;
 
-type ProjectData = {
+type ProjectRedesign = {
+  reassessment: { number: string; title: string; body: string };
+  process: { number: string; title: string; nodes: ProcessNode[] };
+  outcomeNumber: string;
+  galleryNumber: string;
+  galleryTitles: { capstone: string; redesign: string };
+};
+
+export type ProjectData = {
   order: number;
   slug: string;
   title: string;
@@ -52,12 +65,22 @@ type ProjectData = {
   initialAssessment: string;
   humanStory: { abstract: string; detail: string };
   processFlow: ProcessNode[];
+  redesign?: ProjectRedesign;
   outcome: string;
   relatedProject?: { slug: string; label: string };
   gallery: ProjectGalleryItem[];
 };
 
-export type GalleryItem = Omit<ProjectGalleryItem, "path"> & { src?: string };
+type GalleryMedia = {
+  src?: string;
+  pathNotFound?: true;
+  alt?: string;
+};
+
+export type GalleryItem = Omit<ProjectGalleryItem, "path" | "alt"> & GalleryMedia & {
+  alt: string;
+  pages?: GalleryMedia[];
+};
 export type Project = Omit<ProjectData, "cover" | "gallery"> & {
   cover: { src: string; alt: string };
   gallery: GalleryItem[];
@@ -73,8 +96,8 @@ const projectSlugs = new Set(Object.values(projectFiles).map(({ slug }) => slug)
 export const projects: Project[] = Object.values(projectFiles)
   .sort((a, b) => a.order - b.order)
   .map((project) => {
-    const processFlow = prepareProcessNodes(project.processFlow, project.title);
-    getProcessConnections(processFlow, project.title);
+    const processFlow = prepareProjectFlow(project.processFlow, project.title);
+    const redesign = project.redesign;
     const related = project.relatedProject;
     if (
       related &&
@@ -88,16 +111,48 @@ export const projects: Project[] = Object.values(projectFiles)
     return {
       ...project,
       processFlow,
+      ...(redesign && {
+        redesign: {
+          ...redesign,
+          process: {
+            ...redesign.process,
+            nodes: prepareProjectFlow(
+              redesign.process.nodes,
+              `${project.title} — ${redesign.process.title}`,
+            ),
+          },
+        },
+      }),
       cover: {
         src: resolveContentImage(project.cover.path),
         alt: project.cover.alt,
       },
-      gallery: project.gallery.map(({ path, ...item }) => ({
-        ...item,
-        ...(path ? { src: resolveContentImage(path) } : {}),
-      })),
+      gallery: project.gallery.map(({ path, alt, ...item }) => {
+        const entries = Array.isArray(path) ? path : [path];
+        const pages = entries.map((entry, index) =>
+          resolveGalleryMedia(entry, Array.isArray(alt) ? alt[index] : undefined),
+        );
+        const figure = { ...item, alt: typeof alt === "string" ? alt : item.caption };
+        return pages.length > 1 ? { ...figure, pages } : { ...figure, ...pages[0] };
+      }),
     };
   });
+
+function resolveGalleryMedia(entry: GalleryPath | undefined, pageAlt?: string): GalleryMedia {
+  const path = galleryMediaPath(entry);
+  const legacyAlt = entry && typeof entry === "object" ? entry.alt : undefined;
+  const description = pageAlt ?? legacyAlt;
+  const alt = typeof description === "string" ? { alt: description } : {};
+  if (path == null || (typeof path === "string" && !path.trim())) return alt;
+  const src = findContentImage(path);
+  return src ? { ...alt, src } : { ...alt, pathNotFound: true };
+}
+
+function prepareProjectFlow(nodes: ProcessNode[], title: string): ProcessNode[] {
+  const prepared = prepareProcessNodes(nodes, title);
+  getProcessConnections(prepared, title);
+  return prepared;
+}
 
 export type ProcessConnection = {
   source: string;
@@ -109,7 +164,7 @@ export type ProcessConnection = {
 };
 
 export function slugifyProcessTitle(title: string) {
-  return title
+  return plainInlineText(title)
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()

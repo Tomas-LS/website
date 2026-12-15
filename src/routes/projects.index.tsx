@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { plainInlineText } from "@/lib/inline-text";
 import { PageHeader } from "@/components/site/PageHeader";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -8,16 +9,20 @@ import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
 export const Route = createFileRoute("/projects/")({
-  head: () => ({
-    meta: [
-      { title: projectsContent.meta.title.replace("{name}", site.name) },
-      { name: "description", content: projectsContent.meta.description },
-      { property: "og:title", content: projectsContent.meta.title.replace("{name}", site.name) },
-      { property: "og:description", content: projectsContent.meta.description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const title = plainInlineText(projectsContent.meta.title.replace("{name}", site.name));
+    const description = plainInlineText(projectsContent.meta.description);
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: ProjectsPage,
 });
 

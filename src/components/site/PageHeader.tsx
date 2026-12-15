@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { renderInlineCopy } from "@/components/site/inline-copy";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({ eyebrow, title, lead, contentClassName }: { eyebrow: string; title: ReactNode; lead?: ReactNode; contentClassName?: string }) {
@@ -7,10 +8,10 @@ export function PageHeader({ eyebrow, title, lead, contentClassName }: { eyebrow
       <div className={cn("container-page animate-rise py-16 md:py-24", contentClassName)}>
         <p className="eyebrow flex items-center gap-3 text-accent">
           <span aria-hidden className="h-px w-8 bg-current" />
-          {eyebrow}
+          {renderInlineCopy(eyebrow)}
         </p>
-        <h1 className="mt-5 max-w-3xl whitespace-pre-line text-4xl font-semibold leading-[1.08] md:text-6xl">{title}</h1>
-        {lead && <p className="mt-6 max-w-2xl whitespace-pre-line text-lg leading-relaxed text-muted-foreground">{lead}</p>}
+        <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] md:text-6xl">{renderInlineCopy(title)}</h1>
+        {lead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{renderInlineCopy(lead)}</p>}
       </div>
     </section>
   );

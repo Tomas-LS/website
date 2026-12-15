@@ -9,16 +9,11 @@ import projectsPageContent from "./projects-page.json";
 import skillsContent from "./skills-tools.json";
 import { projectSlugs } from "./project-slugs";
 import { prepareProcessNodes, projects } from "./projects";
-import { resolveContentImage } from "./image-paths";
+import { findContentImage, resolveContentImage } from "./image-paths";
 import { normalizeContentImagePath } from "../../vite-content-images";
-import type { Project } from "./projects";
+import type { ProjectData } from "./projects";
 
-type ProjectContentFile = Omit<Project, "cover" | "gallery"> & {
-  cover: { path: string; alt: string };
-  gallery: (Omit<Project["gallery"][number], "src"> & { path?: string })[];
-};
-
-const projectContentFiles = import.meta.glob<ProjectContentFile>("./projects/*.json", {
+const projectContentFiles = import.meta.glob<ProjectData>("./projects/*.json", {
   eager: true,
   import: "default",
 });
@@ -44,26 +39,50 @@ describe("editable page content", () => {
   it("preserves project data, configured order, and optional gallery images", () => {
     const expectedProjects = Object.values(projectContentFiles)
       .sort((a, b) => a.order - b.order)
-      .map(({ cover, gallery, processFlow, ...project }) => ({
+      .map(({ cover, gallery, processFlow, redesign, ...project }) => ({
         ...project,
         processFlow: prepareProcessNodes(processFlow, project.title),
+        ...(redesign && {
+          redesign: {
+            ...redesign,
+            process: {
+              ...redesign.process,
+              nodes: prepareProcessNodes(redesign.process.nodes, project.title),
+            },
+          },
+        }),
         cover: { src: resolveContentImage(cover.path), alt: cover.alt },
-        gallery: gallery.map(({ path, ...figure }) => ({
-          ...figure,
-          ...(path ? { src: resolveContentImage(path) } : {}),
-        })),
+        gallery: gallery.map(({ path, alt, ...figure }) => {
+          const entries = Array.isArray(path) ? path : [path];
+          const pages = entries.map((entry, index) => {
+            const legacyEntry = entry && typeof entry === "object" ? entry : undefined;
+            const file = legacyEntry ? legacyEntry.path : entry;
+            const description = (Array.isArray(alt) ? alt[index] : undefined) ?? legacyEntry?.alt;
+            const pageAlt = description !== undefined ? { alt: description } : {};
+            if (typeof file !== "string" || !file.trim()) return pageAlt;
+            const src = findContentImage(file);
+            return src ? { ...pageAlt, src } : { ...pageAlt, pathNotFound: true };
+          });
+          const item = { ...figure, alt: typeof alt === "string" ? alt : figure.caption };
+          return pages.length > 1 ? { ...item, pages } : { ...item, ...pages[0] };
+        }),
       }));
 
     expect(projects).toEqual(expectedProjects);
 
     const imagePaths = [
       homeContent.hero.image.path,
-      ...Object.values(projectContentFiles).flatMap((project) => [
-        project.cover.path,
-        ...project.gallery.flatMap((figure) => (figure.path ? [figure.path] : [])),
-      ]),
+      ...Object.values(projectContentFiles).map((project) => project.cover.path),
     ];
     for (const path of imagePaths) assertSourceAssetExists(path);
+  });
+
+  it("looks up gallery media without throwing for missing or invalid references", () => {
+    const heroPath = homeContent.hero.image.path.replace(/^assets\//, "");
+    expect(findContentImage(` /assets/${heroPath} `)).toBe(resolveContentImage(homeContent.hero.image.path));
+    expect(findContentImage("")).toBeUndefined();
+    expect(findContentImage("nonexistent-gallery-image.png")).toBeUndefined();
+    expect(findContentImage("../outside.png")).toBeUndefined();
   });
 
   it("keeps shared page content in valid JSON content", () => {

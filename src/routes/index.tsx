@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Accessibility, ArrowRight, Cog, HandHelping, Users } from "lucide-react";
 
+import { plainInlineText } from "@/lib/inline-text";
+import { renderInlineCopy } from "@/components/site/inline-copy";
 import homeContent from "@/content/home.json";
 import { resolveContentImage } from "@/content/image-paths";
 import { ProjectCard } from "@/components/site/ProjectCard";
@@ -28,16 +30,20 @@ function getFocusIcon(key: string) {
 const heroImage = resolveContentImage(homeContent.hero.image.path);
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: homeContent.meta.title.replace("{name}", site.name) },
-      { name: "description", content: homeContent.meta.description },
-      { property: "og:title", content: homeContent.meta.title.replace("{name}", site.name) },
-      { property: "og:description", content: homeContent.meta.description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const title = plainInlineText(homeContent.meta.title.replace("{name}", site.name));
+    const description = plainInlineText(homeContent.meta.description);
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: HomePage,
 });
 
@@ -50,32 +56,32 @@ export function HomePage() {
           <div className="animate-rise">
             <p className="eyebrow flex items-center gap-3 text-accent">
               <span aria-hidden className="h-px w-8 bg-current" />
-              {site.title} · {site.specialization}
+              {renderInlineCopy(site.title)} · {renderInlineCopy(site.specialization)}
             </p>
             <h1 className="mt-6 text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[4.4rem]">
-              {homeContent.hero.titleParts.prefix}
-              <span className="text-accent">{homeContent.hero.titleParts.emphasis}</span>
-              {homeContent.hero.titleParts.suffix}
+              {renderInlineCopy(homeContent.hero.titleParts.prefix)}
+              <span className="text-accent">{renderInlineCopy(homeContent.hero.titleParts.emphasis)}</span>
+              {renderInlineCopy(homeContent.hero.titleParts.suffix)}
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {homeContent.intro}
+              {renderInlineCopy(homeContent.intro)}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/projects">
-                  {homeContent.hero.projectsButton} <ArrowRight aria-hidden />
+                  {renderInlineCopy(homeContent.hero.projectsButton, { links: false })} <ArrowRight aria-hidden />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link to="/contact">{homeContent.hero.contactButton}</Link>
+                <Link to="/contact">{renderInlineCopy(homeContent.hero.contactButton, { links: false })}</Link>
               </Button>
             </div>
             <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t pt-6">
               {homeContent.hero.stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse justify-end gap-1">
-                  <dt className="eyebrow text-[0.6rem] text-muted-foreground">{stat.label}</dt>
+                  <dt className="eyebrow text-[0.6rem] text-muted-foreground">{renderInlineCopy(stat.label)}</dt>
                   <dd className="font-display text-3xl font-semibold text-primary">
-                    {stat.value.replace("{projectCount}", String(projects.length))}
+                    {renderInlineCopy(stat.value.replace("{projectCount}", String(projects.length)))}
                   </dd>
                 </div>
               ))}
@@ -87,7 +93,7 @@ export function HomePage() {
               <div className="overflow-hidden rounded-md shadow-lift">
                 <img
                   src={heroImage}
-                  alt={homeContent.hero.image.alt}
+                  alt={plainInlineText(homeContent.hero.image.alt)}
                   width={homeContent.hero.image.width}
                   height={homeContent.hero.image.height}
                   fetchPriority="high"
@@ -95,8 +101,8 @@ export function HomePage() {
                 />
               </div>
               <figcaption className="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground">
-                <span className="eyebrow text-accent">Fig. {homeContent.hero.image.figure}</span>
-                <span className="font-mono">{homeContent.hero.image.caption}</span>
+                <span className="eyebrow text-accent">Fig. {renderInlineCopy(homeContent.hero.image.figure)}</span>
+                <span className="font-mono">{renderInlineCopy(homeContent.hero.image.caption)}</span>
               </figcaption>
             </figure>
           </div>
@@ -110,7 +116,7 @@ export function HomePage() {
             <SectionHeading
               index={homeContent.specialisation.index}
               eyebrow={homeContent.specialisation.eyebrow}
-              title={<span id="focus-heading">{homeContent.specialisation.title}</span>}
+              title={<span id="focus-heading">{renderInlineCopy(homeContent.specialisation.title)}</span>}
               lead={homeContent.specialisation.lead}
             />
           </Reveal>
@@ -120,8 +126,8 @@ export function HomePage() {
               return (
                 <Reveal key={area.title} delay={i * 80} className="bg-card p-7">
                   <Icon className="size-7 text-accent" aria-hidden strokeWidth={1.6} />
-                  <h3 className="mt-6 text-lg font-semibold">{area.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{area.body}</p>
+                  <h3 className="mt-6 text-lg font-semibold">{renderInlineCopy(area.title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{renderInlineCopy(area.body)}</p>
                 </Reveal>
               );
             })}
@@ -137,13 +143,13 @@ export function HomePage() {
               <SectionHeading
                 index={homeContent.featuredProjects.index}
                 eyebrow={homeContent.featuredProjects.eyebrow}
-                title={<span id="featured-heading">{homeContent.featuredProjects.title}</span>}
+                title={<span id="featured-heading">{renderInlineCopy(homeContent.featuredProjects.title)}</span>}
                 lead={homeContent.featuredProjects.lead}
               />
             </Reveal>
             <Button asChild variant="outline">
               <Link to="/projects">
-                {homeContent.featuredProjects.allProjectsButton} <ArrowRight aria-hidden />
+                {renderInlineCopy(homeContent.featuredProjects.allProjectsButton, { links: false })} <ArrowRight aria-hidden />
               </Link>
             </Button>
           </div>
@@ -168,15 +174,15 @@ export function HomePage() {
               inverse
               index={homeContent.process.index}
               eyebrow={homeContent.process.eyebrow}
-              title={<span id="process-heading">{homeContent.process.title}</span>}
+              title={<span id="process-heading">{renderInlineCopy(homeContent.process.title)}</span>}
             />
           </Reveal>
           <ol className="mt-14 grid gap-px overflow-hidden rounded-md border border-inverse-border bg-inverse-border sm:grid-cols-2 lg:grid-cols-5">
             {homeContent.process.steps.map((step, i) => (
               <Reveal as="li" key={step.number} delay={i * 80} className="bg-inverse p-7">
-                <span className="font-mono text-sm text-accent">{step.number}</span>
-                <h3 className="mt-8 text-xl font-semibold">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-inverse-muted">{step.body}</p>
+                <span className="font-mono text-sm text-accent">{renderInlineCopy(step.number)}</span>
+                <h3 className="mt-8 text-xl font-semibold">{renderInlineCopy(step.title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-inverse-muted">{renderInlineCopy(step.body)}</p>
               </Reveal>
             ))}
           </ol>
@@ -188,18 +194,18 @@ export function HomePage() {
         <Reveal className="container-page">
           <div className="flex flex-col items-start justify-between gap-8 rounded-md border bg-card p-8 shadow-card md:flex-row md:items-center md:p-12">
             <div>
-              <p className="eyebrow text-accent">{homeContent.contactBand.eyebrow}</p>
+              <p className="eyebrow text-accent">{renderInlineCopy(homeContent.contactBand.eyebrow)}</p>
               <h2 className="mt-3 max-w-xl text-3xl font-semibold leading-tight">
-                {homeContent.contactBand.title}
+                {renderInlineCopy(homeContent.contactBand.title)}
               </h2>
-              <p className="mt-3 text-muted-foreground">{homeContent.contactBand.body}</p>
+              <p className="mt-3 text-muted-foreground">{renderInlineCopy(homeContent.contactBand.body)}</p>
             </div>
             <div className="grid max-w-full grid-cols-2 gap-3 md:shrink-0">
               <Button asChild size="lg" variant="accent" className="w-full px-4">
-                <Link to="/contact">{homeContent.contactBand.contactButton}</Link>
+                <Link to="/contact">{renderInlineCopy(homeContent.contactBand.contactButton, { links: false })}</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="w-full px-4">
-                <Link to="/about">{homeContent.contactBand.aboutButton}</Link>
+                <Link to="/about">{renderInlineCopy(homeContent.contactBand.aboutButton, { links: false })}</Link>
               </Button>
             </div>
           </div>

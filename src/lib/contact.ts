@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import contactContent from "@/content/contact.json";
+import { plainInlineText } from "./inline-text";
 
 export const contactSchema = z.object({
   name: z
@@ -33,7 +34,7 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 /** Builds a mailto: link so the form works on static hosting without a server. */
 export function buildMailto(to: string, data: ContactInput) {
-  const subject = `${contactContent.mailto.subjectPrefix} ${data.name}${data.organisation ? ` (${data.organisation})` : ""}`;
-  const body = `${data.message}\n\n${contactContent.mailto.signaturePrefix} ${data.name}\n${data.email}${data.organisation ? `\n${data.organisation}` : ""}`;
+  const subject = `${plainInlineText(contactContent.mailto.subjectPrefix)} ${data.name}${data.organisation ? ` (${data.organisation})` : ""}`;
+  const body = `${data.message}\n\n${plainInlineText(contactContent.mailto.signaturePrefix)} ${data.name}\n${data.email}${data.organisation ? `\n${data.organisation}` : ""}`;
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

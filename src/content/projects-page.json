@@ -8,7 +8,7 @@
     "detail.metadataLabels": "Labels for the role, duration, context, and tools displayed near each project title.",
     "detail.sections": "Shared project detail section numbers and headings; 04 labels the combined design and fabrication flow.",
     "detail.humanStory": "Heading and number for the expandable human story that opens each project case study.",
-    "detail.figureKinds": "Placeholder labels for gallery items without an image path.",
+    "detail.mediaPlaceholders": "Messages for missing, invalid, or unloadable gallery media.",
     "detail.interactionLabels": "Shared visible cues and accessible-label templates for project-page interactions.",
     "detail.interactionLabels.process": "Process-node actions and accessible labels; templates use projectTitle, title, number, source, destination, and label.",
     "detail.interactionLabels.humanStory": "Human Story disclosure cues and accessible-label templates; templates use title.",
@@ -49,12 +49,17 @@
       "gallery": { "number": "06", "title": "Gallery, CAD & drawings" }
     },
     "figurePrefix": "Fig.",
-    "figureKinds": {
-      "photo": "Photograph",
-      "cad": "CAD",
-      "drawing": "Drawing",
-      "test": "Testing",
-      "video": "Video"
+    "mediaPlaceholders": {
+      "image": {
+        "pending": "Image coming soon",
+        "notFound": "Image path not found",
+        "loadFailed": "Image could not load"
+      },
+      "video": {
+        "pending": "Video coming soon",
+        "notFound": "Video path not found",
+        "loadFailed": "Video could not load"
+      }
     },
     "interactionLabels": {
       "process": {
@@ -84,6 +89,7 @@
       "gallery": {
         "flipForDetails": "Flip for details",
         "tapForDetails": "Tap for details",
+        "compactFlipForDetails": "Details",
         "flipBack": "Flip back",
         "tapToReturn": "Tap to return",
         "showDetailsAccessibleLabelTemplate": "Show details for {figurePrefix} {figure}: {caption}. {alt}",
@@ -94,11 +100,14 @@
         "previousDetailsPage": "Previous details page",
         "nextDetailsPage": "Next details page",
         "detailsPageStatus": "Page {page} of {total}",
+        "previousImage": "Previous image",
+        "nextImage": "Next image",
+        "imagePageStatus": "Image {page} of {total}",
+        "showImagePage": "Go to image {page} of {total}",
         "viewImageFullscreen": "View image full screen",
         "closeFullscreenImage": "Close full-screen image"
       }
     },
-    "placeholderSuffix": "coming soon",
     "nextProject": "Next project"
   }
 }

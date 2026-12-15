@@ -31,6 +31,12 @@ Commit and push the edit to `main` to trigger a new Pages build, or run **Action
 
 ## Project structure
 
+For text displayed from JSON, use `*bold*`, `_italics_`, `~strikethrough~`, or `__underline__`. Combine them by nesting, such as `*___bold, italic, and underlined___*`. For a literal marker, escape it in the JSON string, for example `"\\*"` displays `*`. Use these markers in copy, not in URLs, asset paths, or routing identifiers.
+
+Use `\n` for a line break and `\n\n` for a paragraph gap in visible JSON copy. The shared text renderer preserves breaks automatically; use it for new JSON-driven text rather than rendering the raw string. URLs, paths, IDs, and other non-display data should stay on one line.
+
+In visible JSON copy, use `[display text](/projects/project-slug)` for a site link or `[display text](https://example.com)` for an external link. A bare domain such as `example.com/page` uses HTTPS. Formatting markers also work in link labels. Write site paths without the GitHub Pages deployment prefix; the site adds it automatically. Labels of existing buttons and links retain their original action and show only the formatted label. Plain-text fields such as image alt text and metadata show the readable wording without markup.
+
 - `src/content/profile.json` contains the editable profile and contact details.
 - `src/content/common.json` contains shared navigation, footer, and accessibility labels.
 - `src/content/home.json`, `about.json`, `skills-tools.json`, `contact.json`, and `projects-page.json` hold page copy and labels.
@@ -39,4 +45,17 @@ Commit and push the edit to `main` to trigger a new Pages build, or run **Action
 - `src/assets/` contains local project and portfolio images. In JSON, set an image path to its filename, or use a relative subfolder such as `Extras/drawing.jpg` for `src/assets/Extras/drawing.jpg`. An optional `assets/` prefix is also accepted.
 - `public/` contains static files served as-is.
 
-Only image files referenced by the page and project JSON are bundled. Gallery entries without an image path render as labelled placeholders; add a path, alt description and caption to populate one. The contact form's labels, validation messages and mailto copy are editable in `src/content/contact.json`; profile details remain in `src/content/profile.json`. The form opens a prefilled email in the visitor's mail application, so it works without a backend service.
+Only media referenced by the page and project JSON is bundled. Leave a gallery entry's path blank or omit it to show “Image coming soon.” If a supplied gallery path cannot be resolved, the entry shows “Image path not found” instead of preventing the site from loading. Both placeholders keep the caption and flip-side description. The homepage image and project covers still need valid paths.
+
+To show multiple views on one gallery card in any project, use two lists:
+
+```json
+{
+  "path": ["first-view.png", "second-view.png"],
+  "alt": ["Description of the first view", "Description of the second view"]
+}
+```
+
+Keep the paths and descriptions in the same order. You can also use one `alt` string for all views. The figure number, caption, and flip-side description still apply to the whole card.
+
+The contact form's labels, validation messages and mailto copy are editable in `src/content/contact.json`; profile details remain in `src/content/profile.json`. The form opens a prefilled email in the visitor's mail application, so it works without a backend service.

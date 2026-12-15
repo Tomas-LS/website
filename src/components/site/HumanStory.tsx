@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
+import { renderInlineCopy } from "@/components/site/inline-copy";
 import projectsContent from "@/content/projects-page.json";
 import type { Project } from "@/content/projects";
 import { formatTemplate } from "@/lib/format-template";
@@ -26,11 +27,11 @@ export function HumanStory({
   return (
     <section className="grid gap-4 border-t py-10 md:grid-cols-[14rem_1fr] md:gap-10 md:py-14">
       <h2 className="flex items-baseline gap-3 text-xl font-semibold">
-        <span className="font-mono text-sm text-accent">{number}</span>
-        {title}
+        <span className="font-mono text-sm text-accent">{renderInlineCopy(number)}</span>
+        {renderInlineCopy(title)}
       </h2>
       <div className="max-w-2xl text-[1.05rem] leading-relaxed text-muted-foreground">
-        <p className="whitespace-pre-line">{story.abstract}</p>
+        <p>{renderInlineCopy(story.abstract)}</p>
         <div
           id={detailId}
           className="story-disclosure"
@@ -39,7 +40,9 @@ export function HumanStory({
           inert={!isOpen}
         >
           <div className="min-h-0 overflow-hidden">
-            <p className="whitespace-pre-line pt-4">{story.detail}</p>
+            <p className="pt-4">
+              {renderInlineCopy(story.detail)}
+            </p>
           </div>
         </div>
         <button
@@ -50,7 +53,7 @@ export function HumanStory({
           aria-label={accessibleLabel}
           onClick={() => setIsOpen((open) => !open)}
         >
-          {actionLabel}
+          {renderInlineCopy(actionLabel, { links: false })}
           <ChevronDown
             className={`size-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
             aria-hidden

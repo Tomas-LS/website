@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { renderInlineCopy } from "@/components/site/inline-copy";
 import { NotFound } from "@/components/site/NotFound";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -77,8 +78,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico`, type: "image/x-icon" },
+      {
+        rel: "icon",
+        href: `${import.meta.env.BASE_URL}favicon.svg?v=tls`,
+        type: "image/svg+xml",
+        sizes: "any",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -110,7 +115,7 @@ function RootComponent() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
-        {common.skipLink}
+        {renderInlineCopy(common.skipLink, { links: false })}
       </a>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />

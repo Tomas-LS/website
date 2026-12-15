@@ -1,160 +1,292 @@
 {
   "_comments": {
     "slug": "Stable case-study URL segment.",
-    "relatedProject": "Link alongside the outcome. Use the other case study’s slug and an action label.",
-    "processFlow": "A step follows the next node unless next is set. Use node titles or generated IDs for destinations. Decision branches are ordered left, bottom, right.",
-    "gallery": "Use paths relative to src/assets. If a figure has no path, the page displays a labelled placeholder.",
-    "pendingOwnerInput": "Add the precise limitation of the printed mount, fabrication methods and duration for the redesign, and any documented fit, changeover or durability observations."
+    "outcome": "*[Edit pending]* Use \\n\\n to start a new paragraph and [label](/projects/slug) to link to another case study.",
+    "processFlow": "A step follows the next node unless next is set. Branch destinations use the target node’s title; update the destination if you rename that node. Decision branches are ordered left, bottom, right.",
+    "gallery": "Use paths relative to src/assets. Set path to a list to show multiple views on one card. List alt descriptions in the same order as the paths, or use one alt string for all views. Set phase to capstone or redesign; figures without a phase appear under Redesigned version.",
+    "pendingOwnerInput": {
+      "originalMount": "TODO: Add what the clinic found worked well over the school break, the specific limitations they reported, and how someone changed configurations on the printed mount.",
+      "redesign": "TODO: Confirm the aluminum and wood fabrication methods, the exact changeover steps, and whether the battery could be removed from the finished housing as planned.",
+      "validation": "TODO: Add the project duration and any recorded fit, changeover, durability, joystick-use results, or clinician feedback."
+    }
   },
   "order": 3,
   "slug": "wheelchair-mounted-controls-part-2",
-  "title": "Wheelchair-Mounted Controls for Communication and Play — Part II",
-  "summary": "I designed the wheelchair mount during my capstone, then redesigned it during my internship. The first version used 3D-printed PLA; the second used a reversible aluminum-and-wood assembly.",
-  "category": "Wheelchair Mount Design and Redesign",
-  "year": "2025–2026",
-  "role": "Assistive technology engineering student and intern",
-  "duration": "",
-  "context": "Penn State Speech, Language, and Hearing Clinic",
-  "tools": [
-    "3D printing",
-    "PLA",
-    "Aluminum",
-    "Wood",
-    "Tobii Dynavox I-13",
-    "Jelly Bean switches"
-  ],
+  "title": "Assistive Controls for Communication and Play: Mount Design and Computer Access",
+  "summary": "*[Edit pending]* Designed a reversible wheelchair mount that places either a joystick for computer access or two switches for adapted toys and appliances within reach. Added cursor wrap-around to shorten some joystick movements on the speech-generating device.",
+  "category": "Mechanical Design",
+  "year": "2025-2026",
+  "role": "-Capstone Team Lead (2025)\n-Electromechanical Designer (2025)\n-Assistive Technology Engineering Intern (2026)  \n(Sole Engineer on the Clinical Team)",
+  "duration": "15 weeks (capstone) + 15 weeks (internship)",
+  "context": "Capstone and internship at the Penn State Speech, Language, and Hearing Clinic",
+  "tools": ["CAD modelling", "3D printing (PLA)", "Aluminum and wood fabrication", "Tobii Dynavox I-13"],
   "cover": {
-    "path": "wheelchair-mounted-controls-part-2/aluminum-mount-on-armrest.jpg",
-    "alt": "Redesigned aluminum control plate fitted to a padded wheelchair armrest with no controls installed"
+    "path": "assistive-controls-mount-design-and-computer-access/redesigned-mount-switch-mode-close-up.jpg",
+    "alt": "Reversible wheelchair mount with two flat switches facing up and a blue joystick beneath the wooden housing"
   },
-  "metrics": [],
-  "humanStory": {
-    "abstract": "The child used two different controls on the same wheelchair: a joystick for the speech-generating device and large switches for toys and other activities. Both had to be within reach when needed.",
-    "detail": "With the speech device in front, the child used the joystick to move the on-screen pointer. For play, the caregiver set the screen aside and connected the two switches to the wireless controller described in Part I.\n\nThe capstone mount made those two setups possible, but the mounting hardware wasn’t satisfactory. During my internship, I worked with speech-language pathologists and redesigned the mount so the caregiver could present either set of controls using the same assembly."
-  },
-  "problem": "The wheelchair needed a mount that could support either the joystick or the two switches and their wireless controller. The first design used 3D-printed PLA; it provided both configurations, but the mounting solution did not perform as expected and needed a redesign.",
-  "requirements": [
-    "Place the joystick where the child can use it with the I-13 speech-generating device.",
-    "Place two large switches within reach in the alternative configuration and house their wireless controller.",
-    "Let a caregiver change between the two setups on the same wheelchair.",
-    "Make the redesigned mount more durable and practical to change over than the original printed version."
+  "metrics": [
+    { "value": "2", "label": "Control modes" },
+    { "value": "1", "label": "Shared armrest mount" },
+    { "value": "3.5 mm", "label": "Switch connection" }
   ],
-  "initialAssessment": "The two activities did not require all the controls to face the child at once. The first design used that difference to provide two configurations. When I revisited the mount during the internship, I kept the controls and changed how the assembly supported them: each set would have its own face.",
+  "humanStory": {
+    "abstract": "*[Edit pending]* For one child, using his speech-generating device and playing with his toys called for different controls. Both needed to be within reach from his wheelchair, and the setup had to change when he moved from one activity to the next.",
+    "detail": "*[Edit pending]* When he used his Tobii Dynavox I-13, he needed the screen in front of him and a joystick beside him to move the pointer. The device itself generated speech. Even with the joystick within reach, moving the pointer across the whole screen could be difficult with his limited range of motion.\n\n*[Edit pending]* Away from the screen, he needed a different setup. Two large switches let him play with adapted toys or help his mom in the kitchen. For those activities, a caregiver could set the screen aside and put the switches within reach. The [wireless electronics case study](/projects/wheelchair-mounted-controls-part-1) explains how those switches operated the devices.\n\n*[Edit pending]* The first mount made both setups possible, but the mounting hardware did not work well enough in practice. During my internship I worked with the speech-language pathologists to revisit that part of the design. The joystick and switches already served different purposes; the redesign was about making it more practical to put the right controls in front of him."
+  },
+  "problem": "*[Edit pending]* The same wheelchair had to support two sets of controls within his range of motion and house the wireless sender for the switches. The original printed mount needed a more durable, practical replacement. Screen access posed a separate problem: even with the joystick in reach, some targets still took a long movement to reach.",
+  "requirements": [
+    "Reduce joystick travel for targets near opposite edges of the screen.","Holds two input methods controlled by the right hand: a joystick for computer access and two switches for adapted devices.",
+    "A fast way to switch between control setups without tools (either by the user or with help of a caregiver.)",
+    "When in use, the joystick or switches must be held so that their respective top is level with the user's wrist and within reach.",
+    "House the [wireless sender](/projects/wheelchair-mounted-controls-part-1) and its battery while keeping its 3.5 mm sockets and battery pack easily accessible.",
+    "A durable design that withstands repeated use and incidental impact or loading, such as someone leaning on it.",
+    "A quick-release design that lets the mount be removed for wheelchair folding or vehicle transport."
+  ],
+  "initialAssessment": "My capstone team worked with his family and clinicians to understand which movements he could make reliably. His assessment showed that he could use two switches with one hand, activating only one switch at a time. For the mount, this meant keeping both switches close enough that he could reach either one without changing hands. Placement of the joystick and switches also needed to be ergonomic; more specifically, his occupational and physical therapists indicated that the top of the controls should sit level with his wrist.\n\nHis assessment showed that he performed best with fewer controls available at once (this was the same assessment that informed the decision to only use two buttons). Because he used the joystick and switches for different activities, the clinicians and I focused on keeping one set of controls within reach at a time. During my capstone, and especially during my internship, I worked directly with the speech-language pathologists to maintain both setups while revisiting how the mount supported them.",
   "processFlow": [
     {
       "type": "step",
-      "title": "Design the original mount",
-      "body": "During my capstone, I designed a reconfigurable mount for the wheelchair. It had to hold the joystick for screen access or the two switches and their wireless controller for physical-device control. Fig. 01 shows an early mounting concept."
+      "title": "Lay out the two control configurations",
+      "body": "*[Edit pending]* I started with where each set of controls needed to sit. The joystick had to be close enough to use with the I-13 in front of him. The two Jelly Bean switches needed room beside each other so he could reach either one with the same hand. I also needed space inside the mount for the ESP-01S sender that read the switches, with its sockets still accessible. Figs. 01 and 03 show the first two mount iterations in CAD."
     },
     {
       "type": "step",
-      "title": "Build the 3D-printed version",
-      "body": "I used 3D-printed PLA for the original mount. In the joystick configuration, the child could move the pointer on the Tobii Dynavox I-13. I also added cursor wrap-around so some targets could be reached via the opposite screen edge. For switch use, the I-13 was set aside and the switches connected to the controller in the mount. Figs. 02–03 show the printed hardware."
+      "title": "3D-print the capstone mount",
+      "body": "*[Edit pending]* I built the first mount in 3D-printed PLA. The joystick setup held the joystick beside the seat while the I-13 sat in front of him. The switch setup used a printed housing with two recesses for the switches and room inside for the wireless sender. The caregiver could set the I-13 aside for switch-controlled activities. Fig. 02 shows the original joystick mount and switch housing."
     },
     {
       "type": "step",
-      "title": "Revisit the mount during the internship",
-      "body": "The capstone showed how the two control configurations could work, but the mount itself was not satisfactory. I decided to keep the controls and redesign the structure that carried them, with durability and easier changeover as goals."
-    },
-    {
-      "type": "step",
-      "title": "Model and build a reversible assembly",
-      "body": "I put the joystick on one face and the switches and their ESP32 on the other. I replaced the PLA structure with an aluminum plate and a wooden housing for the electronics. Fig. 04 shows the model; Figs. 05–06 show the plate in both orientations."
-    },
-    {
-      "type": "decision",
-      "title": "Which controls are needed?",
-      "body": "The caregiver turns the revised assembly to present the controls needed for the activity.",
-      "branches": [
-        { "label": "Joystick face", "destination": "Present the joystick" },
-        { "label": "Switch face", "destination": "Present the two switches" }
-      ]
-    },
-    {
-      "type": "step",
-      "title": "Present the joystick",
-      "body": "With the joystick upright, the child can move the pointer on the I-13. Fig. 07 shows the completed mount in this configuration.",
-      "next": "Bring both configurations together"
-    },
-    {
-      "type": "step",
-      "title": "Present the two switches",
-      "body": "With the assembly reversed, the two switches face up and their controller sits inside the wooden housing. Fig. 08 shows this configuration mounted on the wheelchair."
-    },
-    {
-      "type": "step",
-      "title": "Bring both configurations together",
-      "body": "The revised assembly shares one mounting point while keeping the joystick and switches separate when in use."
+      "title": "Connect the joystick and shorten cursor travel",
+      "body": "*[Edit pending]* I integrated the joystick as a mouse input for the I-13. The joystick moved the on-screen pointer; the I-13 still generated speech.\n\n*[Edit pending]* I added *cursor wrap-around*: when the pointer moves off one edge of the screen, it reappears at the opposite edge. For a target near that opposite edge, he could take the shorter route instead of steering the pointer across the entire screen."
     }
   ],
-  "outcome": "The redesign replaced the original 3D-printed mount with an aluminum-and-wood assembly. It retained both ways of interacting but gave each set of controls a dedicated face, so the caregiver could change configurations by turning the same mount.",
-  "relatedProject": {
-    "slug": "wheelchair-mounted-controls-part-1",
-    "label": "Read Part I: wireless controls and device adaptations"
+  "redesign": {
+    "reassessment": {
+      "number": "05",
+      "title": "Capstone outcome and reassessment",
+      "body": "*[Edit pending]* The printed mount made both control setups possible. He could use the joystick to move the pointer on his speech-generating device or use two switches to operate the adapted toys and appliances. The part that needed more work was the mount itself: it held both sets of controls, but it was not satisfactory in day-to-day use.\n\n*[Edit pending]* The clinic used the first version during the school break. At the start of the next semester, I met with the clinic team to review their feedback and work out what to improve. I kept the two control setups and focused the redesign on how the wheelchair mount supported them and how someone could change between them."
+    },
+    "process": {
+      "number": "06",
+      "title": "Redesign and refabrication process",
+      "nodes": [
+        {
+          "type": "step",
+          "title": "Model a reversible mount",
+          "body": "*[Edit pending]* During my internship I redesigned the mount around a single plate with a control setup on each face. The joystick went on one side and the switch housing went on the other. That way, reversing the assembly would put the needed controls on top while both sets stayed with the mount. I used aluminum for the supporting plate and wood for the switch housing, replacing the original printed structure. Fig. 05 shows how the two sides fit together in CAD."
+        },
+        {
+          "type": "step",
+          "title": "Fabricate and fit the aluminum mount",
+          "body": "*[Edit pending]* I made the aluminum plate and its mounting pieces, then fitted the assembly at the wheelchair armrest. The plate supports either set of controls at the same mounting point. Fig. 07 shows the cut aluminum parts, and Figs. 08 and 09 show how the plate sits in both orientations before the controls are added."
+        },
+        {
+          "type": "step",
+          "title": "Build the wooden switch housing",
+          "body": "*[Edit pending]* I designed the wooden housing to hold the wireless sender beneath the switches while keeping the two 3.5 mm sockets accessible at the edge. In CAD, I set aside space for the battery pack (Fig. 06) and planned a channel for its cable so the pack could be removed without taking the entire mount apart. Figs. 10 and 11 show the finished housing and how the circuit board fits inside it."
+        },
+        {
+          "type": "decision",
+          "title": "Which controls are needed?",
+          "body": "*[Edit pending]* The caregiver reverses the assembly at the armrest to put the controls for the current activity within reach.",
+          "branches": [
+            { "label": "Computer access", "destination": "Set up joystick mode" },
+            { "label": "Device control", "destination": "Set up switch mode" }
+          ]
+        },
+        {
+          "type": "step",
+          "title": "Set up joystick mode",
+          "body": "*[Edit pending]* With the joystick facing up beside the seat, the I-13 sits in front of him for computer access and communication. He can steer the pointer without reaching for the screen. Fig. 12 shows this orientation on the wheelchair.",
+          "next": "Fit both configurations to the wheelchair"
+        },
+        {
+          "type": "step",
+          "title": "Set up switch mode",
+          "body": "*[Edit pending]* With the wooden housing facing up, the two switches sit within reach and plug into the wireless sender inside. The I-13 can be set aside for switch-controlled activities. During the internship, flat switches replaced the original Jelly Bean switches as his movement changed. Their compatible plugs meant the sender did not need new inputs. Fig. 13 shows the switch side on the wheelchair."
+        },
+        {
+          "type": "step",
+          "title": "Fit both configurations to the wheelchair",
+          "body": "*[Edit pending]* I fitted the redesigned mount to the wheelchair in both orientations. Comparing Figs. 12 and 13 shows what changed: the upward-facing controls change with the activity, but the armrest location stays the same. The redesigned hardware kept the existing joystick and speech device working together and kept the wireless sender with the switches."
+        }
+      ]
+    },
+    "outcomeNumber": "07",
+    "galleryNumber": "08",
+    "galleryTitles": {
+      "capstone": "Capstone version",
+      "redesign": "Redesigned version"
+    }
   },
+  "outcome": "*[Edit pending]* The original printed mount established two ways for him to use the controls from his wheelchair. The redesign put both on one reversible aluminum-and-wood assembly: joystick access for the I-13 on one face, and switches for the adapted devices on the other. On the screen, cursor wrap-around gave him a shorter route to some targets. On the switch side, keeping the same connectors let the setup adapt when flat switches became a better fit.\n\n*[Edit pending]* [*See how I designed the wireless controls*](/projects/wheelchair-mounted-controls-part-1)",
   "gallery": [
-    {
+{
       "figure": "01",
-      "path": "wheelchair-mounted-controls-part-1/joystick-mount-cad.png",
-      "alt": "CAD model showing a joystick beside a hinged mounting plate",
-      "caption": "Early joystick mounting concept",
-      "backText": "This CAD view shows one way to position the joystick beside the mounting bar. It records a design concept, not the finished assembly.",
+      "phase": "capstone",
+      "path": [
+        "assistive-controls-mount-design-and-computer-access/wrist-rest-with-switches-aligned-cad.png",
+        "assistive-controls-mount-design-and-computer-access/wrist-rest-with-joystick-cad.png",
+        "assistive-controls-mount-design-and-computer-access/wrist-rest-raised-cad.png",
+        "assistive-controls-mount-design-and-computer-access/wrist-rest-lowered-cad.png"
+      ],
+      "alt": [
+        "CAD view of the wrist rest and two switches on the same mounting bar",
+        "CAD view of the blue-handled joystick on the raised support",
+        "CAD view of the support raised into a horizontal position",
+        "CAD view of the support folded down under the mounting bar"
+      ],
+      "caption": "First mount iteration in CAD",
+      "backText": "The first design worked with attachments that would be velcroed onto a platform that would flip up. The first view shows the wrist rest and two switches on the mounting bar. The second shows the joystick on the platform. The last two show the support platform on its own, first raised and then folded down out of the way.",
       "kind": "cad"
     },
     {
       "figure": "02",
-      "path": "wheelchair-mounted-controls-part-1/joystick-on-printed-mount.jpg",
-      "alt": "Blue ball-handled joystick on a rounded, two-tone printed mount",
-      "caption": "Joystick on the original printed mount",
-      "backText": "This was the physical input for the I-13. The joystick moved the pointer; speech was still generated by the I-13 itself.",
+      "phase": "capstone",
+      "path": [
+        "assistive-controls-mount-design-and-computer-access/joystick-on-printed-mount.jpg",
+        "assistive-controls-mount-design-and-computer-access/printed-switch-mount.jpg"
+      ],
+      "alt": [
+        "Blue ball-handled joystick on a rounded, two-tone printed mount",
+        "Printed housing with a yellow switch in one recess and the other recess empty"
+      ],
+      "caption": "First mount iteration: prototype photos",
+      "backText": "*[Edit pending]* The first photo shows the printed bracket beside the joystick. The mount positioned the joystick within reach so he could move the pointer on the I-13 without reaching for the screen.\n\n*[Edit pending]* The second photo shows a yellow Jelly Bean switch in one of the housing’s two recesses. In use, both switches plugged into the wireless sender inside the mount.",
       "kind": "photo"
     },
     {
       "figure": "03",
-      "path": "wheelchair-mounted-controls-part-1/printed-switch-mount.jpg",
-      "alt": "Printed housing with a yellow switch in one recess and the other recess empty",
-      "caption": "Printed housing for the large switches",
-      "backText": "One switch is fitted here. In use, two external switch inputs went to the wireless controller instead of moving the pointer on the I-13.",
-      "kind": "photo"
-    },
-    {
-      "figure": "04",
-      "path": "wheelchair-mounted-controls-part-2/reversible-mount-joystick-and-switch-cad.jpg",
-      "alt": "Annotated CAD views with the joystick up in one orientation and the large switches up in the other",
-      "caption": "Two orientations in CAD",
-      "backText": "The CAD views show the joystick upright and the switch side turned up. Each activity gets its own face of the same assembly.",
+      "phase": "capstone",
+      "path": [
+        "assistive-controls-mount-design-and-computer-access/second-mount-05-folded-flat-cad.png",
+        "assistive-controls-mount-design-and-computer-access/second-mount-04a-platform-with-upright-panel-cad.png",
+        "assistive-controls-mount-design-and-computer-access/second-mount-04-joystick-on-platform-cad.png",
+        "assistive-controls-mount-design-and-computer-access/second-mount-04b-platform-with-tilted-panel-cad.png",
+        "assistive-controls-mount-design-and-computer-access/second-mount-03-platform-open-cad.png",
+        "assistive-controls-mount-design-and-computer-access/second-mount-02-plates-partway-open-cad.png",
+        "assistive-controls-mount-design-and-computer-access/second-mount-01-plates-angled-cad.png"
+      ],
+      "alt": [
+        "CAD view of the hinged plates folded flat against the mount",
+        "CAD view of the open platform beneath the upright panel",
+        "CAD view of the ball-handled joystick on the open platform",
+        "CAD view of the upper panel tilted out over the open platform",
+        "CAD view of the lower platform open beneath the slotted plate",
+        "CAD view of the hinged plates partway open, with the center plate visible",
+        "CAD view of the hinged plates angled out from the mounting bar"
+      ],
+      "caption": "Second mount iteration in CAD",
+      "backText": "This second version discarted the attachments for a all-in-one design based on hinge connections. The first view shows the mount folded flat. The next two show the open platform, first empty and then with the joystick in place. The final four show the hinged plates assembling onto a level surface where the new flat style switches would sit velcroed on.\nNotice the two holes on the right hand side under the pipe. The wireless sender and its batteries would sit inside the mount with its sockets accessible through those holes.",
       "kind": "cad"
     },
     {
-      "figure": "05",
-      "path": "wheelchair-mounted-controls-part-2/aluminum-mount-on-armrest.jpg",
-      "alt": "Side view of the aluminum control plate attached to a padded armrest",
-      "caption": "Aluminum mount on the armrest",
-      "backText": "With the controls removed, the point where the control plate attaches to the armrest is easy to see.",
+      "figure": "04",
+      "phase": "capstone",
+      "alt": "Photo of the second mount iteration",
+      "caption": "Second mount iteration: prototype photo",
+      "backText": "*[Edit pending]* The second iteration replaced the separate attachments with a hinged assembly for the joystick and switches. Fig. 03 shows how it folds.",
       "kind": "photo"
+    },
+    {
+      "figure": "05",
+      "phase": "redesign",
+      "path": [
+        "assistive-controls-mount-design-and-computer-access/reversible-mount-joystick-up-opposite-angle-cad.png",
+        "assistive-controls-mount-design-and-computer-access/reversible-mount-switch-housing-up-opposite-angle-cad.png",
+        "assistive-controls-mount-design-and-computer-access/reversible-mount-keyhole-bracket-cad.png",
+        "assistive-controls-mount-design-and-computer-access/reversible-mount-joystick-up-cad.png",
+        "assistive-controls-mount-design-and-computer-access/reversible-mount-switch-housing-up-cad.png"
+      ],
+      "alt": [
+        "CAD view of the upright joystick behind the slotted bracket",
+        "CAD view of the switch housing facing up, with the joystick hanging below and the slotted bracket in front",
+        "CAD view of the bracket with four keyhole slots at the end of the armrest tube",
+        "CAD view from the opposite side with the joystick facing up and the switch housing below",
+        "CAD view from the opposite side with the switch housing facing up and the joystick hanging below"
+      ],
+      "caption": "Reversible mount in CAD",
+      "backText": "*[Edit pending]* The first two views show the joystick facing up, then the assembly flipped so the switch housing faces up. The third view shows the bracket and its four keyhole slots at the end of the armrest tube. The last two show both configurations from the opposite side. Figs. 12 and 13 show both orientations on the wheelchair.",
+      "kind": "cad"
     },
     {
       "figure": "06",
-      "path": "wheelchair-mounted-controls-part-2/aluminum-mount-reversed-on-armrest.jpg",
-      "alt": "Aluminum control plate flipped into the opposite orientation on the armrest",
-      "caption": "Control plate in the reverse orientation",
-      "backText": "The mount flips to put the other face up, so the same assembly can present the joystick or the switches.",
-      "kind": "photo"
+      "phase": "redesign",
+      "path": [
+        "assistive-controls-mount-design-and-computer-access/switch-housing-battery-and-sender-cad.png",
+        "assistive-controls-mount-design-and-computer-access/switch-housing-with-mounting-plate-cad.png",
+        "assistive-controls-mount-design-and-computer-access/switch-housing-electronics-close-up-cad.png"
+      ],
+      "alt": [
+        "Open CAD view of the switch housing with the battery pack and sender board visible",
+        "CAD view of the switch housing beneath the mounting plate, with two socket openings visible on its edge",
+        "CAD close-up of the battery pack, the sender board beside it, and the two switch sockets at the housing edge"
+      ],
+      "caption": "Switch housing and electronics in CAD",
+      "backText": "*[Edit pending]* The first view shows how the battery pack and sender board fit inside the housing. The second shows the housing with the mounting plate in place. The final close-up shows the sender board next to the battery pack and the two switch sockets accessible at the housing edge.",
+      "kind": "cad"
     },
     {
       "figure": "07",
-      "path": "wheelchair-mounted-controls-part-2/originals/review/redesigned-mount-joystick-mode-on-wheelchair.jpg",
-      "alt": "Finished aluminum-and-wood mount on a wheelchair with the blue joystick handle upright",
-      "caption": "Redesigned mount in joystick mode",
-      "backText": "The joystick faces up beside the seat. The child uses it to move the pointer on the speech-generating device.",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/aluminum-mount-parts-and-sheet-offcuts.jpg",
+      "alt": "Aluminum mounting plate and bracket pieces laid out next to the sheet offcuts",
+      "caption": "Cut aluminum mounting parts",
+      "backText": "*[Edit pending]* The plate and smaller brackets are shown before assembly, alongside the offcuts from the sheet. Figs. 08 and 09 show the parts assembled at the armrest.",
       "kind": "photo"
     },
     {
       "figure": "08",
-      "path": "wheelchair-mounted-controls-part-2/originals/review/redesigned-mount-switch-mode-on-wheelchair.jpg",
-      "alt": "The same mount reversed, with two wired switches facing up and the joystick hanging below",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/aluminum-mount-on-armrest.jpg",
+      "alt": "Side view of the aluminum control plate attached to a padded armrest",
+      "caption": "Aluminum mount on the armrest",
+      "backText": "*[Edit pending]* The padded armrest and aluminum mount are shown without the controls. This makes it easier to see the brackets that position the plate next to the armrest.",
+      "kind": "photo"
+    },
+    {
+      "figure": "09",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/aluminum-mount-reversed-on-armrest.jpg",
+      "alt": "Aluminum control plate flipped into the opposite orientation on the armrest",
+      "caption": "Control plate in the reverse orientation",
+      "backText": "*[Edit pending]* The opposite face of the plate is up, using the same armrest connection as Fig. 08. Reversing the plate lets a caregiver present the other set of controls.",
+      "kind": "photo"
+    },
+    {
+      "figure": "10",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/wooden-switch-housing-exterior.jpg",
+      "alt": "Rounded wooden switch housing with two openings along its edge",
+      "caption": "Exterior of the wooden switch housing",
+      "backText": "*[Edit pending]* The wooden housing supports the switches and encloses the wireless sender. The two holes on the edge line up with the switch sockets so the plugs are accessible from the outside.",
+      "kind": "photo"
+    },
+    {
+      "figure": "11",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/wooden-switch-housing-with-circuit-board.jpg",
+      "alt": "Circuit board fitted inside a recessed pocket in the wooden housing",
+      "caption": "Circuit board inside the wooden housing",
+      "backText": "*[Edit pending]* This view shows the sender board in its recess. The board sits behind the edge openings in Fig. 10, where the switches plug in. The [wireless electronics case study](/projects/wheelchair-mounted-controls-part-1) explains how the sender communicates with the adapted devices.",
+      "kind": "photo"
+    },
+    {
+      "figure": "12",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/redesigned-mount-joystick-mode-on-wheelchair.jpg",
+      "alt": "Finished aluminum-and-wood mount on a wheelchair with the blue joystick handle upright",
+      "caption": "Redesigned mount in joystick mode",
+      "backText": "*[Edit pending]* In this orientation, the blue joystick handle faces up beside the seat. The joystick moves the pointer while the TD I-13 generates speech. In Fig. 13, the same assembly is turned over to present the switches.",
+      "kind": "photo"
+    },
+    {
+      "figure": "13",
+      "phase": "redesign",
+      "path": "assistive-controls-mount-design-and-computer-access/redesigned-mount-switch-mode-on-wheelchair.jpg",
+      "alt": "Reversed mount on the wheelchair with red and green flat switches facing up and the joystick below",
       "caption": "Redesigned mount in switch mode",
-      "backText": "Turning the mount over presents the two large switches. Their leads plug into the wooden housing, which contains the wireless controller.",
+      "backText": "*[Edit pending]* The red and green flat switches face up and the joystick sits underneath. The switch leads plug into the sender inside the wooden housing. Compare this with Fig. 12 to see what the caregiver changes between activities.",
       "kind": "photo"
     }
   ]

@@ -15,8 +15,10 @@ vi.mock("@tanstack/react-router", async () => {
 });
 
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { ProjectCard } from "@/components/site/ProjectCard";
 import commonContent from "./common.json";
 import homeContent from "./home.json";
+import { projects } from "./projects";
 import { HomePage } from "../routes";
 
 describe("editable page copy", () => {
@@ -30,5 +32,16 @@ describe("editable page copy", () => {
     render(<SiteFooter />);
 
     expect(screen.getByText(commonContent.footer.tagline)).toBeInTheDocument();
+  });
+
+  it("renders links in a project card's copy separately from the card's main link", () => {
+    const project = { ...projects[0]!, summary: "See the [_companion project_](/projects/example)." };
+    const { container } = render(<ProjectCard project={project} />);
+
+    expect(container.querySelector("a a")).toBeNull();
+    expect(screen.getAllByRole("link")).toHaveLength(2);
+    const companion = screen.getByRole("link", { name: "companion project" });
+    expect(companion).toHaveAttribute("href", `${import.meta.env.BASE_URL}projects/example`);
+    expect(companion.querySelector("em")).toBeInTheDocument();
   });
 });

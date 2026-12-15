@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
+import { renderInlineCopy, resolveInlineHref } from "@/components/site/inline-copy";
 import projectsContent from "@/content/projects-page.json";
 import type { ProcessConnection, ProcessNode } from "@/content/projects";
 import { getProcessConnections } from "@/content/projects";
 import { formatTemplate } from "@/lib/format-template";
+import { parseInlineText, plainInlineText, sliceInlineText, type InlineTextRun } from "@/lib/inline-text";
 import {
   getConnectorLabelPosition,
   getConnectorPath,
+  getSideBranchLayout,
+  sideBranchLabelOffset,
+  splitBranchLabel,
   type ProcessNodePosition,
 } from "./process-flow-layout";
 
@@ -17,99 +22,127 @@ type ProcessFlowProps = {
   title: string;
   nodes: ProcessNode[];
   projectTitle: string;
+  scope?: string;
 };
 
-function nodeAnchor(id: string) {
-  return `process-node-${encodeURIComponent(id)}`;
+function nodeAnchor(id: string, scope?: string) {
+  return `process-node-${scope ? `${scope}-` : ""}${encodeURIComponent(id)}`;
 }
 
 const processLabels = projectsContent.detail.interactionLabels.process;
+const branchLabelLineSpacing = 18;
+const branchDashLength = 4;
+const branchDashGap = 3;
 
-function FlowConnector({
-  connection,
-  sourceNode,
-  position,
-  destinationPosition,
-  sourceIndex,
-  destinationIndex,
-  lane,
-  markerId,
+function renderSvgRuns(runs: InlineTextRun[], links: boolean): ReactNode {
+  return runs.map(({ text, styles, link }, index) => {
+    const label = link ? renderSvgRuns(link.label, false) : text;
+    if (!link && styles.length === 0) return label;
+
+    const decoration = [styles.includes("underline") && "underline", styles.includes("strike") && "line-through"]
+      .filter(Boolean)
+      .join(" ");
+    return (
+      <tspan
+        key={index}
+        fontWeight={styles.includes("bold") ? "bold" : undefined}
+        fontStyle={styles.includes("italic") ? "italic" : undefined}
+        textDecoration={decoration || undefined}
+      >
+        {link && links ? (
+          <a
+            href={resolveInlineHref(link.href)}
+            className="pointer-events-auto cursor-pointer fill-primary underline"
+          >
+            {label}
+          </a>
+        ) : label}
+      </tspan>
+    );
+  });
+}
+
+function FlowConnectorLabel({
+  label,
+  labelPosition,
+  availableLength,
 }: {
-  connection: ProcessConnection;
-  sourceNode: ProcessNode;
-  position: ProcessNodePosition;
-  destinationPosition: ProcessNodePosition;
-  sourceIndex: number;
-  destinationIndex: number;
-  lane: number;
-  markerId: string;
+  label: string;
+  labelPosition: NonNullable<ReturnType<typeof getConnectorLabelPosition>>;
+  availableLength: number;
 }) {
-  const isSequential = connection.kind === "sequence" && destinationIndex === sourceIndex + 1;
-  const path = getConnectorPath({
-    connection,
-    sourceNode,
-    position,
-    destinationPosition,
-    sourceIndex,
-    destinationIndex,
-    lane,
-  });
-  const labelPosition = getConnectorLabelPosition({
-    connection,
-    sourceNode,
-    position,
-    sourceIndex,
-    destinationIndex,
-    lane,
-  });
+  const sideLabel = Boolean(labelPosition.rotate);
+  const labelMeasureRef = useRef<SVGTextElement>(null);
+  const [labelLength, setLabelLength] = useState(0);
+
+  useEffect(() => {
+    const text = labelMeasureRef.current;
+    if (!text?.getComputedTextLength) return;
+
+    let active = true;
+    const measure = () => {
+      if (active) setLabelLength(text.getComputedTextLength());
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
+    return () => {
+      active = false;
+    };
+  }, [label, sideLabel]);
+
+  const runs = parseInlineText(label);
+  const text = runs.map((run) => run.text).join("");
+  const authoredLines = text.split(/\r\n?|\n/);
+  const labelLines =
+    authoredLines.length === 1 && sideLabel && labelLength > Math.max(0, availableLength)
+      ? splitBranchLabel(text)
+      : authoredLines;
+  let lineOffset = 0;
+  const firstLineOffset = ((1 - labelLines.length) * branchLabelLineSpacing) / 2;
 
   return (
-    <g data-connector-label={connection.label}>
-      <path
-        d={path}
-        fill="none"
-        stroke="var(--color-accent)"
-        strokeWidth="1.5"
-        strokeDasharray={isSequential ? undefined : "4 3"}
-        markerEnd={`url(#${markerId})`}
-        vectorEffect="non-scaling-stroke"
-      >
-        <title>
-          {formatTemplate(
-            connection.label
-              ? processLabels.branchConnectionAccessibleLabelTemplate
-              : processLabels.connectionAccessibleLabelTemplate,
-            {
-              label: connection.label ?? "",
-              source: connection.source,
-              destination: connection.destination,
-            },
-          )}
-        </title>
-      </path>
-      {connection.label && labelPosition && (
-        <text
-          x={labelPosition.x}
-          y={labelPosition.y}
-          textAnchor={labelPosition.anchor}
-          dominantBaseline="middle"
-          transform={
-            labelPosition.rotate
-              ? `rotate(${labelPosition.rotate} ${labelPosition.x} ${labelPosition.y})`
-              : undefined
-          }
-          fill="var(--color-foreground)"
-          stroke="var(--color-card)"
-          strokeWidth="5"
-          strokeLinejoin="round"
-          paintOrder="stroke"
-          fontSize="12"
-          fontFamily="var(--font-mono)"
-          data-branch-label
-        >
-          {connection.label}
+    <g
+      data-connector-label={label}
+      fontSize="12"
+      fontFamily="var(--font-mono)"
+      aria-hidden={runs.every((run) => !run.link)}
+    >
+      {sideLabel && (
+        <text ref={labelMeasureRef} visibility="hidden" aria-hidden="true">
+          {renderSvgRuns(runs, false)}
         </text>
       )}
+      <text
+        x={labelPosition.x}
+        y={labelPosition.y}
+        textAnchor={labelPosition.anchor}
+        dominantBaseline="middle"
+        transform={
+          labelPosition.rotate
+            ? `rotate(${labelPosition.rotate} ${labelPosition.x} ${labelPosition.y})`
+            : undefined
+        }
+        fill="var(--color-foreground)"
+        stroke="var(--color-card)"
+        strokeWidth="5"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        data-branch-label
+      >
+        {labelLines.map((line, index) => {
+          const start = text.indexOf(line, lineOffset);
+          lineOffset = start + line.length;
+          return (
+            <tspan
+              key={index}
+              x={labelPosition.x}
+              y={labelPosition.y + firstLineOffset + index * branchLabelLineSpacing}
+            >
+              {renderSvgRuns(sliceInlineText(runs, start, lineOffset), true)}
+            </tspan>
+          );
+        })}
+      </text>
     </g>
   );
 }
@@ -140,15 +173,17 @@ function StepNode({
     <div className="overflow-hidden rounded-md border bg-card shadow-card">
       <button
         type="button"
-        className="flex min-h-16 w-full items-center gap-4 p-4 text-left sm:p-5"
+        className="process-step-toggle flex min-h-16 w-full items-center gap-4 p-4 text-left sm:p-5"
         aria-label={isOpen ? collapseLabel : expandLabel}
         aria-expanded={isOpen}
         aria-controls={detailsId}
         onClick={onToggle}
       >
-        <span className="font-mono text-sm text-accent">{number}</span>
-        <span className="min-w-0 flex-1 font-display text-base font-semibold text-foreground sm:text-lg">
-          {node.title}
+        <span className="font-mono text-sm text-accent">
+          {renderInlineCopy(number, { links: false })}
+        </span>
+        <span className="min-w-0 flex-1 wrap-anywhere font-display text-base font-semibold text-foreground sm:text-lg">
+          {renderInlineCopy(node.title, { links: false })}
         </span>
         <span
           className="process-caret-control"
@@ -179,8 +214,8 @@ function StepNode({
         inert={!isOpen}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="whitespace-pre-line border-t px-4 py-4 text-sm leading-relaxed text-muted-foreground sm:px-5">
-            {node.body}
+          <p className="border-t px-4 py-4 text-sm leading-relaxed text-muted-foreground sm:px-5">
+            {renderInlineCopy(node.body)}
           </p>
         </div>
       </div>
@@ -205,15 +240,17 @@ function DecisionNode({
     <div className="process-decision" role="group" aria-label={accessibleLabel}>
       <div className="process-decision-symbol" data-shape="hexagon">
         <div className="process-decision-heading">
-          <p className="eyebrow text-[0.62rem] text-accent">{processLabels.decision}</p>
+          <p className="eyebrow text-[0.62rem] text-accent">{renderInlineCopy(processLabels.decision)}</p>
           <h3 className="mt-1 font-display text-base font-semibold text-foreground sm:text-lg">
-            {node.title}
+            {renderInlineCopy(node.title)}
           </h3>
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{node.body}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            {renderInlineCopy(node.body)}
+          </p>
         </div>
       </div>
       {branches.length > 0 && (
-        <ul className="sr-only" aria-label={processLabels.decisionBranchesAccessibleLabel}>
+        <ul className="sr-only" aria-label={plainInlineText(processLabels.decisionBranchesAccessibleLabel)}>
           {branches.map((branch) => (
             <li key={`${branch.label}-${branch.destination}`}>
               {formatTemplate(processLabels.branchDestinationTemplate, {
@@ -228,16 +265,21 @@ function DecisionNode({
   );
 }
 
-export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowProps) {
+export function ProcessFlow({ number, title, nodes, projectTitle, scope }: ProcessFlowProps) {
   const connections = useMemo(
     () => getProcessConnections(nodes, projectTitle),
     [nodes, projectTitle],
+  );
+  const sideBranchLayout = useMemo(
+    () => getSideBranchLayout(connections, nodes),
+    [connections, nodes],
   );
   const [openNode, setOpenNode] = useState<string | null>(null);
   const [positions, setPositions] = useState<Map<string, ProcessNodePosition>>(() => new Map());
   const containerRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef(new Map<string, HTMLLIElement>());
   const markerId = `process-arrow-${useId().replace(/:/g, "")}`;
+  const headingId = scope && `process-heading-${scope}`;
   const nodeTitles = useMemo(() => new Map(nodes.map((node) => [node.id!, node.title])), [nodes]);
   const stepNumbers = useMemo(() => {
     const numbers = new Map<string, string>();
@@ -304,25 +346,75 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
   }, [measureNodes, openNode]);
 
   const positionsReady = nodes.every((node) => positions.has(node.id!));
+  const { branches, nodeIndices, leftGutter, rightGutter } = sideBranchLayout;
+  const rightEdge = Math.max(0, ...[...positions.values()].map((position) => position.right));
+  const connectors = positionsReady
+    ? connections.flatMap((connection, index) => {
+        const position = positions.get(connection.source);
+        const destinationPosition = positions.get(connection.destination);
+        const sourceIndex = nodeIndices.get(connection.source);
+        const destinationIndex = nodeIndices.get(connection.destination);
+        if (
+          !position ||
+          !destinationPosition ||
+          sourceIndex === undefined ||
+          destinationIndex === undefined
+        ) {
+          return [];
+        }
+        const sourceNode = nodes[sourceIndex]!;
+        const branch = branches.get(connection);
+        const lane = branch?.lane ?? (connection.branchIndex === 1 ? index - 1 : index);
+        const geometry = { connection, sourceNode, position, destinationPosition, lane, rightEdge };
+        const labelPosition = getConnectorLabelPosition(geometry);
+        const verticalLength = Math.abs(position.centerY - destinationPosition.centerY);
+        let dashOffset: number | undefined;
+        if (branch?.shared && labelPosition) {
+          // Start the same dash phase at the destination so shared tracks don't paint solid.
+          const side = connection.branchIndex === 2 ? "right" : "left";
+          const length =
+            Math.abs(labelPosition.x - position[side]) +
+            verticalLength +
+            Math.abs(labelPosition.x - destinationPosition[side]);
+          dashOffset = -length % (branchDashLength + branchDashGap);
+        }
+
+        return [
+          {
+            connection,
+            key: `${connection.source}-${connection.destination}-${connection.branchIndex ?? connection.kind}`,
+            path: getConnectorPath({ ...geometry, sourceIndex, destinationIndex }),
+            isSequential: connection.kind === "sequence" && destinationIndex === sourceIndex + 1,
+            labelPosition,
+            availableLength: verticalLength - sideBranchLabelOffset,
+            dashOffset,
+          },
+        ];
+      })
+    : [];
 
   return (
     <section className="grid gap-4 border-t py-10 md:grid-cols-[14rem_1fr] md:gap-10 md:py-14">
-      <h2 className="flex items-baseline gap-3 text-xl font-semibold">
-        <span className="font-mono text-sm text-accent">{number}</span>
-        {title}
+      <h2 id={headingId} className="flex items-baseline gap-3 text-xl font-semibold">
+        <span className="font-mono text-sm text-accent">{renderInlineCopy(number)}</span>
+        {renderInlineCopy(title)}
       </h2>
       <div className="max-w-3xl text-[1.05rem] leading-relaxed text-muted-foreground">
         <div
           ref={containerRef}
           className="relative"
           role="group"
-          aria-label={formatTemplate(processLabels.sectionAccessibleLabel, { projectTitle })}
+          aria-labelledby={headingId}
+          aria-label={
+            headingId
+              ? undefined
+              : formatTemplate(processLabels.sectionAccessibleLabel, { projectTitle })
+          }
         >
           {positionsReady && (
             // Connector coordinates are already in CSS pixels relative to this viewport.
             <svg
               className="pointer-events-none absolute inset-0 z-20 size-full overflow-visible"
-              aria-hidden="true"
             >
               <defs>
                 <marker
@@ -337,39 +429,64 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
                   <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-accent)" />
                 </marker>
               </defs>
-              {connections.map((connection, index) => {
-                const position = positions.get(connection.source);
-                const destinationPosition = positions.get(connection.destination);
-                const sourceNode = nodes.find((node) => node.id === connection.source);
-                if (!position || !destinationPosition || !sourceNode) return null;
-                return (
-                  <FlowConnector
-                    key={`${connection.source}-${connection.destination}-${connection.label ?? index}`}
-                    connection={connection}
-                    sourceNode={sourceNode}
-                    position={position}
-                    destinationPosition={destinationPosition}
-                    sourceIndex={nodes.findIndex((node) => node.id === connection.source)}
-                    destinationIndex={nodes.findIndex((node) => node.id === connection.destination)}
-                    // Keep lane offsets stable when the left and bottom entries trade places.
-                    lane={
-                      (connection.branchCount ?? 0) >= 2 && connection.branchIndex === 0
-                        ? index + 1
-                        : connection.branchIndex === 1
-                          ? index - 1
-                          : index
-                    }
-                    markerId={markerId}
-                  />
-                );
-              })}
+              <g aria-hidden="true">
+                {connectors.map(({ connection, key, path, isSequential, dashOffset }) => (
+                  <path
+                    key={key}
+                    data-connector-label={connection.label}
+                    d={path}
+                    fill="none"
+                    stroke="var(--color-accent)"
+                    strokeWidth="1.5"
+                    strokeDasharray={isSequential ? undefined : `${branchDashLength} ${branchDashGap}`}
+                    strokeDashoffset={dashOffset}
+                    markerEnd={`url(#${markerId})`}
+                    vectorEffect="non-scaling-stroke"
+                  >
+                    <title>
+                      {formatTemplate(
+                        connection.label
+                          ? processLabels.branchConnectionAccessibleLabelTemplate
+                          : processLabels.connectionAccessibleLabelTemplate,
+                        {
+                          label: connection.label ?? "",
+                          source: connection.source,
+                          destination: connection.destination,
+                        },
+                      )}
+                    </title>
+                  </path>
+                ))}
+              </g>
+              {/* Labels and their outlines always paint above every connector. */}
+              <g>
+                {connectors.map(({ connection, key, labelPosition, availableLength }) =>
+                  connection.label && labelPosition ? (
+                    <FlowConnectorLabel
+                      key={key}
+                      label={connection.label.trim()}
+                      labelPosition={labelPosition}
+                      availableLength={availableLength}
+                    />
+                  ) : null,
+                )}
+              </g>
             </svg>
           )}
-          <ol className="process-flow-list space-y-8">
+          <ol
+            className="process-flow-list space-y-8"
+            data-has-right-branch={rightGutter > 0 || undefined}
+            style={
+              {
+                "--process-left-gutter": `${leftGutter}px`,
+                "--process-right-gutter": `${rightGutter}px`,
+              } as CSSProperties
+            }
+          >
             {nodes.map((node) => (
               <li
                 key={node.id!}
-                id={nodeAnchor(node.id!)}
+                id={nodeAnchor(node.id!, scope)}
                 ref={(element) => {
                   if (element) nodeRefs.current.set(node.id!, element);
                   else nodeRefs.current.delete(node.id!);
@@ -382,7 +499,7 @@ export function ProcessFlow({ number, title, nodes, projectTitle }: ProcessFlowP
                     node={node}
                     number={stepNumbers.get(node.id!) ?? ""}
                     isOpen={openNode === node.id}
-                    detailsId={`${nodeAnchor(node.id!)}-details`}
+                    detailsId={`${nodeAnchor(node.id!, scope)}-details`}
                     onToggle={() => {
                       const id = node.id!;
                       setOpenNode((current) => (current === id ? null : id));

@@ -1,12 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GraduationCap, Briefcase, FlaskConical } from "lucide-react";
+import { Fragment } from "react";
 
+import { renderInlineCopy, renderInlineRuns } from "@/components/site/inline-copy";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import aboutContent from "@/content/about.json";
 import { site } from "@/content/site";
+import { parseInlineText, plainInlineText, sliceInlineText } from "@/lib/inline-text";
 
 function getTimelineIcon(key: string) {
   switch (key) {
@@ -21,20 +24,40 @@ function getTimelineIcon(key: string) {
   }
 }
 
+function renderTimelinePeriod(period: string) {
+  if (aboutContent.experience.showMonths) return renderInlineCopy(period);
+
+  const runs = parseInlineText(period);
+  const text = runs.map((run) => run.text).join("");
+  const years = new Map<string, number>();
+  for (const match of text.matchAll(/\b\d{4}\b/g)) {
+    if (!years.has(match[0])) years.set(match[0], match.index);
+  }
+  if (years.size === 0) return renderInlineRuns(runs);
+
+  return [...years].map(([year, offset], index) => (
+    <Fragment key={year}>
+      {index > 0 && " – "}
+      {renderInlineRuns(sliceInlineText(runs, offset, offset + year.length))}
+    </Fragment>
+  ));
+}
+
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: aboutContent.meta.title.replace("{name}", site.name) },
-      { name: "description", content: aboutContent.meta.description.replace("{name}", site.name) },
-      { property: "og:title", content: aboutContent.meta.title.replace("{name}", site.name) },
-      {
-        property: "og:description",
-        content: aboutContent.meta.description.replace("{name}", site.name),
-      },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const title = plainInlineText(aboutContent.meta.title.replace("{name}", site.name));
+    const description = plainInlineText(aboutContent.meta.description.replace("{name}", site.name));
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "profile" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: AboutPage,
 });
 
@@ -59,7 +82,7 @@ function AboutPage() {
           </Reveal>
           <Reveal className="space-y-5 text-[1.05rem] leading-relaxed text-muted-foreground">
             {aboutContent.motivation.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="whitespace-pre-line">{paragraph}</p>
+              <p key={paragraph}>{renderInlineCopy(paragraph)}</p>
             ))}
           </Reveal>
         </div>
@@ -76,7 +99,7 @@ function AboutPage() {
           </Reveal>
           <Reveal className="space-y-5 text-[1.05rem] leading-relaxed text-muted-foreground">
             {aboutContent.background.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>{renderInlineCopy(paragraph)}</p>
             ))}
           </Reveal>
         </div>
@@ -94,9 +117,6 @@ function AboutPage() {
           <ol className="mt-12 space-y-4">
             {aboutContent.experience.entries.map((entry, i) => {
               const Icon = getTimelineIcon(entry.icon);
-              const period = aboutContent.experience.showMonths
-                ? entry.period
-                : [...new Set(entry.period.match(/\b\d{4}\b/g) ?? [entry.period])].join(" – ");
               return (
                 <Reveal
                   as="li"
@@ -106,12 +126,14 @@ function AboutPage() {
                 >
                   <div className="flex items-center gap-3 md:flex-col md:items-start">
                     <Icon className="size-5 text-accent" aria-hidden />
-                    <span className="font-mono text-sm text-muted-foreground">{period}</span>
+                    <span className="font-mono text-sm text-muted-foreground">
+                      {renderTimelinePeriod(entry.period)}
+                    </span>
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold">{entry.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-accent">{entry.organisation}</p>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">{entry.body}</p>
+                    <h3 className="text-xl font-semibold">{renderInlineCopy(entry.title)}</h3>
+                    <p className="mt-1 text-sm font-medium text-accent">{renderInlineCopy(entry.organisation)}</p>
+                    <p className="mt-3 leading-relaxed text-muted-foreground">{renderInlineCopy(entry.body)}</p>
                   </div>
                 </Reveal>
               );
@@ -131,7 +153,7 @@ function AboutPage() {
             <ul className="mt-8 divide-y border-y">
               {aboutContent.interests.items.map((interest) => (
                 <li key={interest} className="py-4">
-                  {interest}
+                  {renderInlineCopy(interest)}
                 </li>
               ))}
             </ul>
@@ -144,7 +166,7 @@ function AboutPage() {
               lead={aboutContent.goals.lead}
             />
             <Button asChild size="lg" className="mt-8">
-              <Link to="/contact">{aboutContent.goals.contactButton}</Link>
+              <Link to="/contact">{renderInlineCopy(aboutContent.goals.contactButton, { links: false })}</Link>
             </Button>
           </Reveal>
         </div>

@@ -2,6 +2,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import type { Plugin, ViteDevServer } from "vite";
 
+import { galleryMediaPath, relativeContentAssetPath } from "./src/content/asset-path";
+
 const virtualModuleId = "virtual:content-images";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
 const root = process.cwd();
@@ -24,9 +26,8 @@ export function normalizeContentImagePath(value: unknown, label: string) {
   if (typeof value !== "string" || value.trim() === "") {
     throw new Error(`Content image path in "${label}" must be a non-empty string.`);
   }
-  const path = value.trim().replace(/\\/g, "/").replace(/^\/+/, "");
-  const relativePath = path.startsWith("assets/") ? path.slice("assets/".length) : path;
-  if (!relativePath || relativePath.split("/").some((part) => part === ".." || part === "")) {
+  const relativePath = relativeContentAssetPath(value);
+  if (!relativePath) {
     throw new Error(`Content image path "${value}" in "${label}" must stay within src/assets.`);
   }
 
@@ -69,8 +70,14 @@ function readContentImagePaths() {
       if (typeof item !== "object" || item === null) {
         throw new Error(`Gallery figure ${index + 1} in "${projectFile}" must be an object.`);
       }
-      if ("path" in item && item.path !== undefined && item.path !== "") {
-        imagePaths.add(normalizeContentImagePath(item.path, projectFile));
+      if (!("path" in item) || item.path == null) continue;
+      const entries: unknown[] = Array.isArray(item.path) ? item.path : [item.path];
+      for (const entry of entries) {
+        try {
+          imagePaths.add(normalizeContentImagePath(galleryMediaPath(entry), projectFile));
+        } catch {
+          // A missing gallery page gets a placeholder; other pages still load.
+        }
       }
     }
   }
@@ -90,8 +97,9 @@ function createVirtualModule() {
   const moduleSource = [
     ...imports,
     `const images = new Map([${entries.join(",")}]);`,
+    "export function findContentImage(path) { return images.get(path); }",
     "export function resolveContentImage(path) {",
-    "  const image = images.get(path);",
+    "  const image = findContentImage(path);",
     '  if (!image) throw new Error(`Content image "${path}" is not referenced by a content JSON file.`);',
     "  return image;",
     "}",
@@ -125,7 +133,13 @@ export function contentImagesPlugin(): Plugin {
           changedPath === homeContentFile ||
           changedPath === projectsDirectory ||
           changedPath.startsWith(`${projectsDirectory}${sep}`);
-        if (changedContent && (event === "add" || event === "change" || event === "unlink")) {
+        const assetAddedOrRemoved =
+          changedPath.startsWith(`${assetsDirectory}${sep}`) &&
+          (event === "add" || event === "unlink");
+        if (
+          assetAddedOrRemoved ||
+          (changedContent && (event === "add" || event === "change" || event === "unlink"))
+        ) {
           refreshVirtualModule(server);
         }
       });
